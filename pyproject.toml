@@ -1,0 +1,2 @@
+[tool.robocop]
+language = ["fr"]
