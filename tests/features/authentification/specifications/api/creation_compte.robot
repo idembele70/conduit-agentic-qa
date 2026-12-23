@@ -6,7 +6,6 @@ Library           Collections
 Resource          ../../../../config/variables.resource
 Resource          ../../factories/utilisateur.resource
 
-Test Setup        Préparer La Configuration De L'Environnement
 Test Teardown     Nettoyer La Session API
 
 Test Tags         api    smoke    À COMPLÉTER
