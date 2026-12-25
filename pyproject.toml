@@ -1,0 +1,5 @@
+[tool.robocop]
+language = ["fr"]
+
+[tool.robocop.lint]
+ignore = ["VAR05"]
