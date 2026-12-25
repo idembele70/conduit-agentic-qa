@@ -1,6 +1,7 @@
 Language: French
 
 *** Paramètres ***
+Documentation    Cette ressource fournit des mots-clés pour la génération de données d'utilisateurs de test.
 Bibliothèque    DateTime
 
 
@@ -9,16 +10,16 @@ ${PREFIXE_IDENTIFIANT}    qa_1710_
 ${DOMAINE_E_MAIL_TEST}    invalid.invalid
 
 
-*** Mots-clés ***
+*** Mots-Clés ***
 Générer Un Utilisateur De Test
-    [Documentation]    Génère un utilisateur de test avec un identifiant unique (préfixe qa_1710_ + horodatage) et un e-mail au domaine invalid.invalid.
-    ${horodatage}=    Get Current Date    result_format=%Y%m%d%H%M%S
-    ${identifiant_unique}=    Set Variable    ${PREFIXE_IDENTIFIANT}${horodatage}
-    ${nom_utilisateur}=    Set Variable    ${identifiant_unique}
-    ${adresse_e_mail}=    Set Variable    ${identifiant_unique}@${DOMAINE_E_MAIL_TEST}
-    ${mot_de_passe}=    Set Variable    MotDePasseTest123!
-    &{utilisateur}=    Create Dictionary
-    ...    username=${nom_utilisateur}
+    [Documentation]    Génère un utilisateur de test avec un identifiant unique
+    ...    (préfixe qa_1710_ + horodatage) et un e-mail au domaine invalid.invalid.
+    VAR    ${horodatage}    Get Current Date    result_format=%Y%m%d%H%M%S
+    VAR    ${identifiant_unique}    ${PREFIXE_IDENTIFIANT}${horodatage}
+    VAR    ${nom_utilisateur}    ${identifiant_unique}
+    VAR    ${adresse_e_mail}    ${identifiant_unique}@${DOMAINE_E_MAIL_TEST}
+    VAR    ${mot_de_passe}    MotDePasseTest123!
+    VAR    &{utilisateur}    username=${nom_utilisateur}
     ...    email=${adresse_e_mail}
     ...    password=${mot_de_passe}
-    RETURN    &{utilisateur}
+    RETURN    ${utilisateur}
