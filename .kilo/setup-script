@@ -1,0 +1,31 @@
+#!/bin/sh
+# Setup des worktrees Agent Manager — conduit-agentic-qa (tests RealWorld, Robot Framework)
+# Exécuté une fois par worktree, avant la session de l'agent.
+# Variables : WORKTREE_PATH (répertoire du worktree), REPO_PATH (racine du dépôt principal)
+
+set -e
+
+echo "Setup du worktree : $WORKTREE_PATH"
+cd "$WORKTREE_PATH"
+
+# 1) Environnement virtuel Python (un par worktree)
+if [ ! -d .venv ]; then
+    python3 -m venv .venv
+fi
+. .venv/bin/activate
+
+# 2) Dépendances Python
+if [ -f requirements.txt ]; then
+    pip install -r requirements.txt
+else
+    echo "Pas de requirements.txt trouvé : installation des dépendances ignorée"
+fi
+
+# 3) Browser Library : chromium uniquement
+if command -v rfbrowser >/dev/null 2>&1; then
+    rfbrowser init chromium
+else
+    echo "rfbrowser introuvable : robotframework-browser absent (à ajouter dans requirements.txt)"
+fi
+
+echo "Setup terminé !"

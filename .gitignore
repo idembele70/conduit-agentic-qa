@@ -3,3 +3,6 @@ results/
 .auth/
 .env
 __pycache__/
+log.html
+output.xml
+report.html
