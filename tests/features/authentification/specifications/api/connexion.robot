@@ -5,103 +5,99 @@ Library           Collections
 Resource          ../../../../config/variables.resource
 Resource          ../../factories/utilisateur.resource
 
-Suite Setup       Préparer Le Compte De Connexion
-Suite Teardown    Nettoyer La Session API
+Mise En Place De Suite     Préparer Le Compte De Connexion
+Démontage De Suite    Nettoyer La Session API
 
-Test Tags         api    smoke    À COMPLÉTER
+Étiquette De Test         api    smoke    exigence-connexion
+
 
 *** Variables ***
 ${CHEMIN_SCHEMA_UTILISATEUR}    ${CURDIR}/../../schemas/utilisateur.json
+${UTILISATEUR_TEST}             ${None}
+${RÉPONSE_CONNEXION}            ${None}
 
-*** Cas de test ***
+
+*** Cas De Test ***
 Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
     [Documentation]    Happy path : une connexion avec un compte valide renvoie 200 et les informations de l'utilisateur.
-    Étant donné que je dispose d'un compte de test enregistré
-    Quand je me connecte avec les identifiants du compte
-    Alors la réponse a le statut 200
-    Et le type de contenu de la réponse est application/json
-    Et la réponse respecte le schéma utilisateur de la spec
-    Et la réponse contient le nom d'utilisateur du compte
-    Et la réponse contient l'adresse e-mail du compte
-    Et la réponse contient un jeton d'authentification non vide
-    Et la réponse contient une biographie nulle
-    Et la réponse contient une image nulle
+    Étant Donné Que Je Dispose D'Un Compte De Test Enregistré
+    Lorsque Je Me Connecte Avec Les Identifiants Du Compte
+    Alors La Réponse A Le Statut 200
+    Et Le Type De Contenu De La Réponse Est Application/Json
+    Et La Réponse Respecte Le Schéma Utilisateur De La Spec
+    Et La Réponse Contient Le Nom D'Utilisateur Du Compte
+    Et La Réponse Contient L'Adresse E-Mail Du Compte
+    Et La Réponse Contient Un Jeton D'Authentification Non Vide
+    Et La Réponse Contient Une Biographie Nulle
+    Et La Réponse Contient Une Image Nulle
 
-Le Jeton De La Connexion Permet D'Accéder À L'Utilisateur Courant
-    [Documentation]    Happy path : le jeton retourné par la connexion donne accès à l'endpoint de l'utilisateur courant.
-    Étant donné que je dispose d'un compte de test enregistré
-    Quand je me connecte avec les identifiants du compte
-    Alors je peux récupérer l'utilisateur courant avec le jeton de connexion
 
-*** Mots-clés ***
+*** Mots-Clés ***
 Préparer Le Compte De Connexion
     [Documentation]    Enregistre un compte de test unique via l'API et garde ses identifiants pour la suite.
-    Préparer La Configuration De L'Environnement
     &{utilisateur}=    Générer Un Utilisateur De Test
     Create Session    api    ${API_URL}
-    &{corps_inscription}=    Create Dictionary    user=${utilisateur}
+    VAR    &{corps_inscription}=    user=${utilisateur}
     ${réponse_inscription}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
     ${statut_inscription}=    Convert To String    ${réponse_inscription.status_code}
     Should Be Equal    ${statut_inscription}    201
-    Set Suite Variable    ${UTILISATEUR_TEST}    &{utilisateur}
+    VAR     ${UTILISATEUR_TEST}=    &{utilisateur}    scope=SUITE
 
-# TODO(vérif): RequestsLibrary 0.9.7 journalise le corps des requêtes et des réponses au niveau INFO dans results/ (mot de passe et jeton visibles). results/ est gitignoré. À confirmer avec l'humain si le masquage est requis.
-
-Étant donné que je dispose d'un compte de test enregistré
+Je Dispose D'Un Compte De Test Enregistré
     [Documentation]    Vérifie que le compte de test enregistré lors du Suite Setup est disponible.
     Should Not Be Equal    ${UTILISATEUR_TEST}[email]    ${EMPTY}
 
-Quand je me connecte avec les identifiants du compte
+Je Me Connecte Avec Les Identifiants Du Compte
     [Documentation]    Envoie une requête POST /api/users/login avec l'e-mail et le mot de passe du compte.
-    &{identifiants}=    Create Dictionary    email=${UTILISATEUR_TEST}[email]    password=${UTILISATEUR_TEST}[password]
-    &{corps_connexion}=    Create Dictionary    user=${identifiants}
+    VAR    &{identifiants}=    email=${UTILISATEUR_TEST}[email]    password=${UTILISATEUR_TEST}[password]
+    VAR    &{corps_connexion}=    user=${identifiants}
     ${réponse}=    POST On Session    api    /users/login    json=${corps_connexion}    expected_status=any
-    Set Suite Variable    ${RÉPONSE_CONNEXION}    ${réponse}
+    VAR    ${RÉPONSE_CONNEXION}=    ${réponse}    scope=SUITE
 
-Alors la réponse a le statut 200
+La Réponse A Le Statut 200
     [Documentation]    Vérifie que le code de statut HTTP est 200.
     ${statut}=    Convert To String    ${RÉPONSE_CONNEXION.status_code}
     Should Be Equal    ${statut}    200
 
-Et le type de contenu de la réponse est application/json
+Le Type De Contenu De La Réponse Est Application/Json
     [Documentation]    Vérifie que l'en-tête Content-Type est application/json.
     ${content_type}=    Get From Dictionary    ${RÉPONSE_CONNEXION.headers}    Content-Type
     Should Contain    ${content_type}    application/json
 
-Et la réponse respecte le schéma utilisateur de la spec
+La Réponse Respecte Le Schéma Utilisateur De La Spec
     [Documentation]    Valide que la réponse JSON correspond au schéma utilisateur défini dans la spec.
-    ${corps_json}=    Set Variable    ${RÉPONSE_CONNEXION.json()}
+    VAR    ${corps_json}=    ${RÉPONSE_CONNEXION.json()}
     Validate Json By Schema File    ${corps_json}    ${CHEMIN_SCHEMA_UTILISATEUR}
 
-Et la réponse contient le nom d'utilisateur du compte
+La Réponse Contient Le Nom D'Utilisateur Du Compte
     [Documentation]    Vérifie que le nom d'utilisateur retourné correspond au compte utilisé pour la connexion.
     ${username_reçu}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.username
     Should Be Equal    ${username_reçu}[0]    ${UTILISATEUR_TEST}[username]
 
-Et la réponse contient l'adresse e-mail du compte
+La Réponse Contient L'Adresse E-Mail Du Compte
     [Documentation]    Vérifie que l'adresse e-mail retournée correspond au compte utilisé pour la connexion.
     ${email_reçu}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.email
     Should Be Equal    ${email_reçu}[0]    ${UTILISATEUR_TEST}[email]
 
-Et la réponse contient un jeton d'authentification non vide
+La Réponse Contient Un Jeton D'Authentification Non Vide
     [Documentation]    Vérifie que le jeton d'authentification est présent et non vide.
     ${token}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.token
     Should Not Be Empty    ${token}[0]
 
-Et la réponse contient une biographie nulle
+La Réponse Contient Une Biographie Nulle
     [Documentation]    Vérifie que le champ bio est nul dans la réponse.
     ${bio}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.bio
     Should Be Equal As Strings    ${bio}[0]    ${None}
 
-Et la réponse contient une image nulle
+La Réponse Contient Une Image Nulle
     [Documentation]    Vérifie que le champ image est nul dans la réponse.
     ${image}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.image
     Should Be Equal As Strings    ${image}[0]    ${None}
 
-Alors je peux récupérer l'utilisateur courant avec le jeton de connexion
+La Réponse Permet De Récupérer L'Utilisateur Courant Avec Le Jeton De Connexion
     [Documentation]    Vérifie l'effet de bord : le jeton de connexion permet d'appeler GET /api/user sur le compte.
     ${token}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.token
-    &{headers_auth}=    Create Dictionary    Authorization=Token ${token}[0]
+    VAR    &{headers_auth}=    Authorization=Token ${token}[0]
     ${réponse_user}=    GET On Session    api    /user    headers=${headers_auth}    expected_status=any
     ${statut_user}=    Convert To String    ${réponse_user.status_code}
     Should Be Equal    ${statut_user}    200
