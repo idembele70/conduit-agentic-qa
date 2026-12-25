@@ -1,90 +1,93 @@
 Language: French
 
-*** Settings ***
-Documentation     Cas de test du endpoint de création de compte (POST /api/users).
-Library           Collections
-Resource          ../../../../config/variables.resource
-Resource          ../../factories/utilisateur.resource
+*** Paramètres ***
+Documentation        Cas de test du endpoint de création de compte (POST /api/users).
 
-Test Teardown     Nettoyer La Session API
+Bibliothèque         Collections
+Ressource            ../../../../config/variables.resource
+Ressource            ../../factories/utilisateur.resource
 
-Test Tags         api    smoke    À COMPLÉTER
+Démontage De Test    Nettoyer La Session API
+
+Étiquette De Test    api    smoke    exigence-creation-compte
+
 
 *** Variables ***
 ${CHEMIN_SCHEMA_UTILISATEUR}    ${CURDIR}/../../schemas/utilisateur.json
+${UTILISATEUR_TEST}             ${None}
+${RÉPONSE_CREATION}             ${None}
+${TOKEN_UTILISATEUR}            ${None}
 
-*** Test Cases ***
+
+*** Cas De Test ***
 Un Nouvel Utilisateur Peut Créer Son Compte
     [Documentation]    Vérifie qu'un nouvel utilisateur peut créer son compte et que le compte est bien persisté.
-    Étant donné que je dispose d'un utilisateur de test unique
-    Quand je crée le compte via l'API
-    Alors la réponse a le statut 201
-    Et le type de contenu de la réponse est application/json
-    Et la réponse respecte le schéma utilisateur de la spec
-    Et la réponse contient le nom d'utilisateur envoyé
-    Et la réponse contient l'adresse e-mail envoyée
-    Et la réponse contient un jeton d'authentification non vide
-    Et la réponse contient une biographie nulle
-    Et la réponse contient une image nulle
-    Et le compte est vérifiable via l'endpoint utilisateur courant
+    Étant Donné Que Je Dispose D'un Utilisateur De Test Unique
+    Quand Je Crée Le Compte Via L'API
+    Alors La Réponse A Le Statut 201
+    Et Le Type De Contenu De La Réponse Est Application/Json
+    Et La Réponse Respecte Le Schéma Utilisateur De La Spec
+    Et La Réponse Contient Le Nom D'utilisateur Et L'adresse E-mail Envoyé
+    Et La Réponse Contient Un Jeton D'authentification Non Vide
+    Et La Réponse Contient Une Biographie Nulle
+    Et La Réponse Contient Une Image Nulle
+    Et Le Compte Est Vérifiable Via L'endpoint Utilisateur Courant
 
-*** Keywords ***
-Étant donné que je dispose d'un utilisateur de test unique
+
+*** Mots-Clés ***
+Je Dispose D'un Utilisateur De Test Unique
     [Documentation]    Crée un utilisateur de test unique avec identifiants uniques.
     &{utilisateur}=    Générer Un Utilisateur De Test
-    Set Suite Variable    ${UTILISATEUR_TEST}    &{utilisateur}
+    VAR    ${UTILISATEUR_TEST}=    &{utilisateur}    scope=SUITE
 
-Quand je crée le compte via l'API
+Je Crée Le Compte Via L'API
     [Documentation]    Envoie une requête POST pour créer le compte utilisateur.
-    &{corps_requete}=    Create Dictionary    user=${UTILISATEUR_TEST}
+    VAR    &{corps_requete}=    user=${UTILISATEUR_TEST}
     Create Session    api    ${API_URL}
     ${réponse}=    POST On Session    api    /users    json=${corps_requete}    expected_status=any
-    Set Suite Variable    ${RÉPONSE_CREATION}    ${réponse}
+    VAR    ${RÉPONSE_CREATION}=    ${réponse}    scope=SUITE
 
-Alors la réponse a le statut 201
+La Réponse A Le Statut 201
     [Documentation]    Vérifie que le code de statut HTTP est 201.
     ${statut}=    Convert To String    ${RÉPONSE_CREATION.status_code}
     Should Be Equal    ${statut}    201
 
-Et le type de contenu de la réponse est application/json
+Le Type De Contenu De La Réponse Est Application/Json
     [Documentation]    Vérifie que l'en-tête Content-Type est application/json.
     ${content_type}=    Get From Dictionary    ${RÉPONSE_CREATION.headers}    Content-Type
     Should Contain    ${content_type}    application/json
 
-Et la réponse respecte le schéma utilisateur de la spec
+La Réponse Respecte Le Schéma Utilisateur De La Spec
     [Documentation]    Valide que la réponse JSON correspond au schéma utilisateur défini dans la spec.
-    ${corps_json}=    Set Variable    ${RÉPONSE_CREATION.json()}
+    VAR    ${corps_json}=    ${RÉPONSE_CREATION.json()}
     Validate Json By Schema File    ${corps_json}    ${CHEMIN_SCHEMA_UTILISATEUR}
 
-Et la réponse contient le nom d'utilisateur envoyé
-    [Documentation]    Vérifie que le nom d'utilisateur retourné correspond à celui envoyé.
+La Réponse Contient Le Nom D'utilisateur Et L'adresse E-mail Envoyé
+    [Documentation]    Vérifie que le nom d'utilisateur et l'adresse e-mail retourné correspond à celui envoyé.
     ${username_reçu}=    Get Value From Json    ${RÉPONSE_CREATION.json()}    $.user.username
     Should Be Equal    ${username_reçu}[0]    ${UTILISATEUR_TEST}[username]
-
-Et la réponse contient l'adresse e-mail envoyée
-    [Documentation]    Vérifie que l'adresse e-mail retournée correspond à celle envoyée.
     ${email_reçu}=    Get Value From Json    ${RÉPONSE_CREATION.json()}    $.user.email
     Should Be Equal    ${email_reçu}[0]    ${UTILISATEUR_TEST}[email]
 
-Et la réponse contient un jeton d'authentification non vide
+La Réponse Contient Un Jeton D'authentification Non Vide
     [Documentation]    Vérifie que le token d'authentification est présent et non vide.
     ${token}=    Get Value From Json    ${RÉPONSE_CREATION.json()}    $.user.token
     Should Not Be Empty    ${token}[0]
-    Set Suite Variable    ${TOKEN_UTILISATEUR}    ${token}[0]
+    VAR    ${TOKEN_UTILISATEUR}=    ${token}[0]    scope=SUITE
 
-Et la réponse contient une biographie nulle
+La Réponse Contient Une Biographie Nulle
     [Documentation]    Vérifie que le champ bio est nul dans la réponse.
     ${bio}=    Get Value From Json    ${RÉPONSE_CREATION.json()}    $.user.bio
     Should Be Equal As Strings    ${bio}[0]    ${None}
 
-Et la réponse contient une image nulle
+La Réponse Contient Une Image Nulle
     [Documentation]    Vérifie que le champ image est nul dans la réponse.
     ${image}=    Get Value From Json    ${RÉPONSE_CREATION.json()}    $.user.image
     Should Be Equal As Strings    ${image}[0]    ${None}
 
-Et le compte est vérifiable via l'endpoint utilisateur courant
+Le Compte Est Vérifiable Via L'endpoint Utilisateur Courant
     [Documentation]    Vérifie l'effet de bord persistant : le compte créé est accessible via GET /user avec le token.
-    &{headers_auth}=    Create Dictionary    Authorization=Token ${TOKEN_UTILISATEUR}
+    VAR    &{headers_auth}=    Authorization=Token ${TOKEN_UTILISATEUR}
     ${réponse_get}=    GET On Session    api    /user    headers=${headers_auth}    expected_status=any
     ${statut_get}=    Convert To String    ${réponse_get.status_code}
     Should Be Equal    ${statut_get}    200

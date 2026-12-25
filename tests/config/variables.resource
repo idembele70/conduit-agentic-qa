@@ -1,6 +1,9 @@
+Language: French
+
 *** Paramètres ***
-Library    RequestsLibrary
-Library    JSONLibrary
+Bibliothèque    RequestsLibrary
+Bibliothèque    JSONLibrary
+
 
 *** Variables ***
-${API_URL}        https://api.realworld.show/api
+${API_URL}    https://api.realworld.show/api
