@@ -1,6 +1,7 @@
 Language: French
 
 *** Paramètres ***
+Documentation    Variables d'environnement et bibliothèques partagées des suites API.
 Bibliothèque    RequestsLibrary
 Bibliothèque    JSONLibrary
 
