@@ -3,3 +3,4 @@ robotframework-requests>=0.9
 robotframework-jsonlibrary>=0.5
 robotframework-robocop>=9.5
 robotframework-browser>=20.6
+rf-mcp>=0.36.0
