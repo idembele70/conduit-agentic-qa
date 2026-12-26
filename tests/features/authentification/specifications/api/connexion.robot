@@ -57,8 +57,7 @@ Je Me Connecte Avec Les Identifiants Du Compte
 
 La Réponse A Le Statut 200
     [Documentation]    Vérifie que le code de statut HTTP est 200.
-    ${statut}=    Convert To String    ${RÉPONSE_CONNEXION.status_code}
-    Should Be Equal    ${statut}    200
+    Should Be Equal As Integers    ${RÉPONSE_CONNEXION.status_code}    200
 
 Le Type De Contenu De La Réponse Est Application/Json
     [Documentation]    Vérifie que l'en-tête Content-Type est application/json.
