@@ -14,7 +14,7 @@ ${DOMAINE_E_MAIL_TEST}    invalid.invalid
 Générer Un Utilisateur De Test
     [Documentation]    Génère un utilisateur de test avec un identifiant unique
     ...    (préfixe qa_1710_ + horodatage) et un e-mail au domaine invalid.invalid.
-    VAR    ${horodatage}    Get Current Date    result_format=%Y%m%d%H%M%S
+    ${horodatage}    Get Current Date    result_format=%Y%m%d%H%M%S
     VAR    ${identifiant_unique}    ${PREFIXE_IDENTIFIANT}${horodatage}
     VAR    ${nom_utilisateur}    ${identifiant_unique}
     VAR    ${adresse_e_mail}    ${identifiant_unique}@${DOMAINE_E_MAIL_TEST}
