@@ -19,7 +19,8 @@ ${RÉPONSE_CONNEXION}            ${None}
 
 *** Cas De Test ***
 Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
-    [Documentation]    Happy path : une connexion avec un compte valide renvoie 200 et les informations de l'utilisateur.
+    [Documentation]    Happy path : une connexion avec un compte valide renvoie 200 et les
+    ...    informations de l'utilisateur.
     Étant Donné Que Je Dispose D'Un Compte De Test Enregistré
     Lorsque Je Me Connecte Avec Les Identifiants Du Compte
     Alors La Réponse A Le Statut 200
