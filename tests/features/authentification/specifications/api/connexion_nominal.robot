@@ -1,14 +1,14 @@
 Language: French
+
 *** Paramètres ***
-Documentation     Cas de test du endpoint de connexion (POST /api/users/login).
-Library           Collections
-Resource          ../../../../config/variables.resource
-Resource          ../../factories/utilisateur.resource
+Documentation             Cas de test nominal du endpoint de connexion (POST /api/users/login).
 
-Mise En Place De Suite     Préparer Le Compte De Connexion
-Démontage De Suite    Nettoyer La Session API
+Ressource                 ../../../../config/commun.resource
+Ressource                 ../../factories/utilisateur.resource
 
-Étiquette De Test         api    smoke    exigence-connexion
+Mise En Place De Suite    Préparer Le Compte De Connexion
+
+Étiquette De Test         happy    exigence-connexion
 
 
 *** Variables ***
@@ -21,6 +21,7 @@ ${RÉPONSE_CONNEXION}            ${None}
 Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
     [Documentation]    Happy path : une connexion avec un compte valide renvoie 200 et les
     ...    informations de l'utilisateur.
+    [Étiquette]    smoke    cas-connexion-nominal-01
     Étant Donné Que Je Dispose D'Un Compte De Test Enregistré
     Lorsque Je Me Connecte Avec Les Identifiants Du Compte
     Alors La Réponse A Le Statut 200
@@ -42,7 +43,7 @@ Préparer Le Compte De Connexion
     ${réponse_inscription}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
     ${statut_inscription}=    Convert To String    ${réponse_inscription.status_code}
     Should Be Equal    ${statut_inscription}    201
-    VAR     ${UTILISATEUR_TEST}=    &{utilisateur}    scope=SUITE
+    VAR    ${UTILISATEUR_TEST}=    &{utilisateur}    scope=SUITE
 
 Je Dispose D'Un Compte De Test Enregistré
     [Documentation]    Vérifie que le compte de test enregistré lors du Suite Setup est disponible.
@@ -105,7 +106,3 @@ La Réponse Permet De Récupérer L'Utilisateur Courant Avec Le Jeton De Connexi
     Should Be Equal    ${username_récupéré}[0]    ${UTILISATEUR_TEST}[username]
     ${email_récupéré}=    Get Value From Json    ${réponse_user.json()}    $.user.email
     Should Be Equal    ${email_récupéré}[0]    ${UTILISATEUR_TEST}[email]
-
-Nettoyer La Session API
-    [Documentation]    Ferme la session HTTP pour éviter les fuites de ressources.
-    Delete All Sessions
