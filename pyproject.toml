@@ -3,3 +3,6 @@ language = ["fr"]
 
 [tool.robocop.lint]
 ignore = ["VAR05"]
+
+[tool.robocop.format]
+configure = ["NormalizeSectionHeaderName.enabled=False"]
