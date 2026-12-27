@@ -9,7 +9,7 @@ Ressource            ../../factories/utilisateur.resource
 
 Démontage De Test    Nettoyer La Session API
 
-Étiquette De Test    api    smoke    exigence-creation-compte
+Étiquette De Test    api    smoke    exigence-creation-compte-nominal
 
 
 *** Variables ***
@@ -22,6 +22,7 @@ ${TOKEN_UTILISATEUR}            ${None}
 *** Cas De Test ***
 Un Nouvel Utilisateur Peut Créer Son Compte
     [Documentation]    Vérifie qu'un nouvel utilisateur peut créer son compte et que le compte est bien persisté.
+    [Étiquette]    exigence-creation-compte-nominal-01
     Étant Donné Que Je Dispose D'un Utilisateur De Test Unique
     Quand Je Crée Le Compte Via L'API
     Alors La Réponse A Le Statut 201

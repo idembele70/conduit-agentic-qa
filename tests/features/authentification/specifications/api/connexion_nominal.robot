@@ -1,28 +1,26 @@
 Language: French
 *** Paramètres ***
-Documentation     Cas de test du endpoint de connexion (POST /api/users/login).
-Library           Collections
-Resource          ../../../../config/variables.resource
-Resource          ../../factories/utilisateur.resource
+Documentation             Cas de test nominaux du endpoint de connexion (POST /api/users/login).
 
-Mise En Place De Suite     Préparer Le Compte De Connexion
-Démontage De Suite    Nettoyer La Session API
+Ressource                 ../../../../config/variables.resource
+Ressource                 ../../keywords/connexion_mots_cles.resource
 
-Étiquette De Test         api    smoke    exigence-connexion
+Mise En Place De Suite    Préparer Le Compte De Connexion
+Démontage De Suite        Nettoyer La Session API
+
+Étiquette De Test         api    smoke    exigence-connexion-nominal
 
 
 *** Variables ***
 ${CHEMIN_SCHEMA_UTILISATEUR}    ${CURDIR}/../../schemas/utilisateur.json
-${UTILISATEUR_TEST}             ${None}
-${RÉPONSE_CONNEXION}            ${None}
 
 
 *** Cas De Test ***
 Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
-    [Documentation]    Happy path : une connexion avec un compte valide renvoie 200 et les
-    ...    informations de l'utilisateur.
+    [Documentation]    Une connexion avec un compte valide renvoie 200 et les informations de l'utilisateur.
+    [Étiquette]    exigence-connexion-nominal-01
     Étant Donné Que Je Dispose D'Un Compte De Test Enregistré
-    Lorsque Je Me Connecte Avec Les Identifiants Du Compte
+    Lorsque Je Tente De Me Connecter Avec    ${UTILISATEUR_TEST}[email]    ${UTILISATEUR_TEST}[password]
     Alors La Réponse A Le Statut 200
     Et Le Type De Contenu De La Réponse Est Application/Json
     Et La Réponse Respecte Le Schéma Utilisateur De La Spec
@@ -34,36 +32,6 @@ Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
 
 
 *** Mots-Clés ***
-Préparer Le Compte De Connexion
-    [Documentation]    Enregistre un compte de test unique via l'API et garde ses identifiants pour la suite.
-    &{utilisateur}=    Générer Un Utilisateur De Test
-    Create Session    api    ${API_URL}
-    VAR    &{corps_inscription}=    user=${utilisateur}
-    ${réponse_inscription}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
-    ${statut_inscription}=    Convert To String    ${réponse_inscription.status_code}
-    Should Be Equal    ${statut_inscription}    201
-    VAR     ${UTILISATEUR_TEST}=    &{utilisateur}    scope=SUITE
-
-Je Dispose D'Un Compte De Test Enregistré
-    [Documentation]    Vérifie que le compte de test enregistré lors du Suite Setup est disponible.
-    Should Not Be Equal    ${UTILISATEUR_TEST}[email]    ${EMPTY}
-
-Je Me Connecte Avec Les Identifiants Du Compte
-    [Documentation]    Envoie une requête POST /api/users/login avec l'e-mail et le mot de passe du compte.
-    VAR    &{identifiants}=    email=${UTILISATEUR_TEST}[email]    password=${UTILISATEUR_TEST}[password]
-    VAR    &{corps_connexion}=    user=${identifiants}
-    ${réponse}=    POST On Session    api    /users/login    json=${corps_connexion}    expected_status=any
-    VAR    ${RÉPONSE_CONNEXION}=    ${réponse}    scope=SUITE
-
-La Réponse A Le Statut 200
-    [Documentation]    Vérifie que le code de statut HTTP est 200.
-    Should Be Equal As Integers    ${RÉPONSE_CONNEXION.status_code}    200
-
-Le Type De Contenu De La Réponse Est Application/Json
-    [Documentation]    Vérifie que l'en-tête Content-Type est application/json.
-    ${content_type}=    Get From Dictionary    ${RÉPONSE_CONNEXION.headers}    Content-Type
-    Should Contain    ${content_type}    application/json
-
 La Réponse Respecte Le Schéma Utilisateur De La Spec
     [Documentation]    Valide que la réponse JSON correspond au schéma utilisateur défini dans la spec.
     VAR    ${corps_json}=    ${RÉPONSE_CONNEXION.json()}
@@ -105,7 +73,3 @@ La Réponse Permet De Récupérer L'Utilisateur Courant Avec Le Jeton De Connexi
     Should Be Equal    ${username_récupéré}[0]    ${UTILISATEUR_TEST}[username]
     ${email_récupéré}=    Get Value From Json    ${réponse_user.json()}    $.user.email
     Should Be Equal    ${email_récupéré}[0]    ${UTILISATEUR_TEST}[email]
-
-Nettoyer La Session API
-    [Documentation]    Ferme la session HTTP pour éviter les fuites de ressources.
-    Delete All Sessions
