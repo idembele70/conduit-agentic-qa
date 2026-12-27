@@ -11,6 +11,5 @@
       }
     }
   },
-  "required": ["errors"],
-  "additionalProperties": false
+  "required": ["errors"]
 }
