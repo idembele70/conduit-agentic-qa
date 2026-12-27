@@ -20,7 +20,7 @@ Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
     [Documentation]    Une connexion avec un compte valide renvoie 200 et les informations de l'utilisateur.
     [Étiquette]    exigence-connexion-nominal-01
     Étant Donné Que Je Dispose D'Un Compte De Test Enregistré
-    Lorsque Je Me Connecte Avec Les Identifiants Du Compte
+    Lorsque Je Tente De Me Connecter Avec    ${UTILISATEUR_TEST}[email]    ${UTILISATEUR_TEST}[password]
     Alors La Réponse A Le Statut 200
     Et Le Type De Contenu De La Réponse Est Application/Json
     Et La Réponse Respecte Le Schéma Utilisateur De La Spec
@@ -32,13 +32,6 @@ Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
 
 
 *** Mots-Clés ***
-Je Me Connecte Avec Les Identifiants Du Compte
-    [Documentation]    Envoie une requête POST /api/users/login avec l'e-mail et le mot de passe du compte.
-    VAR    &{identifiants}=    email=${UTILISATEUR_TEST}[email]    password=${UTILISATEUR_TEST}[password]
-    VAR    &{corps_connexion}=    user=${identifiants}
-    ${réponse}=    POST On Session    api    /users/login    json=${corps_connexion}    expected_status=any
-    VAR    ${RÉPONSE_CONNEXION}=    ${réponse}    scope=SUITE
-
 La Réponse Respecte Le Schéma Utilisateur De La Spec
     [Documentation]    Valide que la réponse JSON correspond au schéma utilisateur défini dans la spec.
     VAR    ${corps_json}=    ${RÉPONSE_CONNEXION.json()}
