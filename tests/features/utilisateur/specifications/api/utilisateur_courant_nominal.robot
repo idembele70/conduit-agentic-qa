@@ -20,7 +20,7 @@ ${RÉPONSE_UTILISATEUR_COURANT}    ${None}
 
 *** Cas De Test ***
 Un Utilisateur Authentifié Peut Récupérer Ses Informations
-    [Documentation]    Happy path : un appel GET /api/user avec un jeton valide renvoie 200
+    [Documentation]    Un appel GET /api/user avec un jeton valide renvoie 200
     ...    et les informations de l'utilisateur courant.
     [Étiquette]    cas-utilisateur-courant-nominal-01
     Étant Donné Que Je Dispose D'un Compte Enregistré Et De Son Jeton
