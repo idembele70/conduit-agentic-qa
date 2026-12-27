@@ -17,6 +17,13 @@ Les règles de `AGENTS.md` s'appliquent en premier. Ce skill les complète.
 - N'utilise que les endpoints listés dans la spec : `https://docs.realworld.show/specifications/backend/endpoints/`.
 - Relis la section de l'endpoint (méthode, auth requise, optionnelle ou aucune, corps) avant chaque test.
 
+## Organisation des fichiers (par endpoint)
+- Séparer les scénarios nominaux et les scénarios d'erreur dans deux fichiers distincts :
+  `specifications/api/<endpoint>_nominal.robot` et `specifications/api/<endpoint>_erreur.robot` (sans accent dans les noms de fichiers).
+- Les mots-clés partagés entre les deux fichiers vont dans `features/<fonctionnalité>/keywords/<endpoint>_mots_cles.resource`
+  (mots-clés de Suite Setup/Teardown, envoi de requête, assertions de statut/Content-Type/schéma/message).
+- `expected_status=<code attendu>` sur les cas passants, `expected_status=any` puis assertion explicite sur les cas négatifs.
+
 ## Statuts
 - Cas passant : `expected_status=<code attendu par la spec>`.
 - Cas négatif : `expected_status=any`, puis assertion explicite sur le code.
@@ -42,4 +49,4 @@ Temps de réponse : pas d'assertion tant que l'humain n'a pas fixé de seuil.
 
 ## Avant de rendre
 - `robocop format` puis `robocop check` : zéro erreur.
-- Aucun `TODO` : `robot --dryrun`, puis exécution réelle du fichier concerné.
+- Puis `robot --dryrun` uniquement. L'exécution réelle des tests est INTERDITE (règle 9 d'`AGENTS.md`).
