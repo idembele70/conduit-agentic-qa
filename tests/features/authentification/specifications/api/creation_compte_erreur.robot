@@ -51,18 +51,23 @@ Une Inscription Avec Une Adresse E-Mail Déjà Utilisée Est Refusée
 *** Mots-Clés ***
 Préparer Le Compte De Référence
     [Documentation]    Crée un compte unique via POST /api/users et conserve ses identifiants pour le test.
-    &{utilisateur}=    Générer Un Utilisateur De Test
-    ${aléa}=    Generate Random String    6    [NUMBERS]
-    VAR    ${identifiant}=    ${utilisateur}[username]_${aléa}
-    ${adresse_e_mail}=    Replace String    ${utilisateur}[email]    @    _${aléa}@
-    VAR    &{compte}=    username=${identifiant}
-    ...    email=${adresse_e_mail}
-    ...    password=${utilisateur}[password]
+    &{compte}=    Générer Un Utilisateur Unique
     VAR    ${COMPTE_RÉFÉRENCE}=    &{compte}    scope=SUITE
     Create Session    api    ${API_URL}
     VAR    &{corps_inscription}=    user=${COMPTE_RÉFÉRENCE}
     ${réponse}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
     Should Be Equal As Integers    ${réponse.status_code}    201
+
+Générer Un Utilisateur Unique
+    [Documentation]    Génère un utilisateur de test avec un suffixe numérique unique pour éviter tout doublon.
+    &{utilisateur}=    Générer Un Utilisateur De Test
+    ${aléa}=    Generate Random String    10    [NUMBERS]
+    VAR    ${identifiant}=    ${utilisateur}[username]_${aléa}
+    ${adresse_e_mail}=    Replace String    ${utilisateur}[email]    @    _${aléa}@
+    VAR    &{compte}=    username=${identifiant}
+    ...    email=${adresse_e_mail}
+    ...    password=${utilisateur}[password]
+    RETURN    &{compte}
 
 Je Dispose D'un Compte De Référence Enregistré
     [Documentation]    Vérifie que le compte de référence créé en mise en place est disponible.
@@ -79,16 +84,13 @@ Je Tente De Créer Un Compte Avec L'Adresse E-Mail Du Compte De Référence
 Envoyer L'Inscription Avec Le Champ En Doublon
     [Documentation]    Construit un corps POST /api/users avec un seul champ en doublon et envoie la requête.
     [Arguments]    ${champ}
-    &{utilisateur}=    Générer Un Utilisateur De Test
-    ${aléa}=    Generate Random String    6    [NUMBERS]
-    VAR    ${identifiant}=    ${utilisateur}[username]_${aléa}
-    ${adresse_e_mail}=    Replace String    ${utilisateur}[email]    @    _${aléa}@
+    &{compte}=    Générer Un Utilisateur Unique
     IF    '${champ}' == 'username'
         VAR    &{corps_utilisateur}=    username=${COMPTE_RÉFÉRENCE}[username]
-        ...    email=${adresse_e_mail}
+        ...    email=${compte}[email]
         ...    password=${COMPTE_RÉFÉRENCE}[password]
     ELSE
-        VAR    &{corps_utilisateur}=    username=${identifiant}
+        VAR    &{corps_utilisateur}=    username=${compte}[username]
         ...    email=${COMPTE_RÉFÉRENCE}[email]
         ...    password=${COMPTE_RÉFÉRENCE}[password]
     END
@@ -119,10 +121,12 @@ La Réponse Contient L'Erreur De Doublon Sur Le Champ En Conflit
 La Réponse Ne Contient Que La Clé Errors
     [Documentation]    Vérifie que la racine du JSON ne contient que la clé errors, sans objet user ni jeton.
     ${clés_racine}=    Get Dictionary Keys    ${RÉPONSE_ERREUR.json()}
-    Should Be Equal    ${clés_racine}    errors
+    Length Should Be    ${clés_racine}    1
+    Should Be Equal    ${clés_racine}[0]    errors
 
 L'Objet Errors Ne Contient Que Le Champ En Conflit
     [Documentation]    Vérifie que errors ne contient que la clé du champ en doublon.
     ${erreurs}=    Get Value From Json    ${RÉPONSE_ERREUR.json()}    $.errors
     ${clés_erreurs}=    Get Dictionary Keys    ${erreurs}[0]
-    Should Be Equal    ${clés_erreurs}    ${CHAMP_EN_DOUBLON}
+    Length Should Be    ${clés_erreurs}    1
+    Should Be Equal    ${clés_erreurs}[0]    ${CHAMP_EN_DOUBLON}
