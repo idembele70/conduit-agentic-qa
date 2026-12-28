@@ -13,6 +13,8 @@ Mise En Place De Suite    Préparer Le Compte De Connexion
 
 *** Variables ***
 ${CHEMIN_SCHEMA_UTILISATEUR}    ${CURDIR}/../../schemas/utilisateur.json
+${UTILISATEUR_TEST}             ${None}
+${RÉPONSE_CONNEXION}            ${None}
 
 
 *** Cas De Test ***
@@ -21,7 +23,7 @@ Un Utilisateur Enregistré Peut Se Connecter Avec Ses Identifiants
     ...    informations de l'utilisateur.
     [Étiquette]    smoke    cas-connexion-nominal-01
     Étant Donné Que Je Dispose D'Un Compte De Test Enregistré
-    Lorsque Je Tente De Me Connecter Avec    ${UTILISATEUR_TEST}[email]    ${UTILISATEUR_TEST}[password]
+    Lorsque Je Me Connecte Avec Les Identifiants Du Compte
     Alors La Réponse A Le Statut 200
     Et Le Type De Contenu De La Réponse Est Application/Json
     Et La Réponse Respecte Le Schéma Utilisateur De La Spec
