@@ -1,11 +1,9 @@
 Language: French
 
 *** Paramètres ***
-Documentation    Variables d'environnement et bibliothèques partagées des suites API.
-
-Bibliothèque     RequestsLibrary
-Bibliothèque     JSONLibrary
+Documentation    Variables d'environnement partagées des suites RealWorld.
 
 
 *** Variables ***
-${API_URL}    https://api.realworld.show/api
+${API_URL}      https://api.realworld.show/api
+${FRONT_URL}    https://demo.realworld.show

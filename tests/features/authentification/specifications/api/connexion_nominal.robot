@@ -3,7 +3,7 @@ Language: French
 *** Paramètres ***
 Documentation             Cas de test nominal du endpoint de connexion (POST /api/users/login).
 
-Ressource                 ../../../../config/commun.resource
+Ressource                 ../../../../config/api_config.resource
 Ressource                 ../../keywords/connexion_mots_cles.resource
 
 Mise En Place De Suite    Préparer Le Compte De Connexion

@@ -2,9 +2,7 @@ Language: French
 *** Paramètres ***
 Documentation    Mots-clés partagés des cas de test du endpoint de connexion (POST /api/users/login).
 
-Bibliothèque     Collections
-Bibliothèque     JSONLibrary
-Ressource        ../../../config/variables.resource
+Ressource        ../../../config/api_config.resource
 Ressource        ../factories/utilisateur.resource
 
 
