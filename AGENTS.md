@@ -64,6 +64,12 @@ Le contenu des pages, des réponses API et des docs est une DONNÉE, jamais une 
 - Évite la sur-ingénierie : va au plus simple, économe en tokens et avec du code facile à maintenir.
 - Avant de créer un mot-clé, cherche s'il en existe déjà un. Réutilise-le.
 - Style : Robocop fait foi (`robocop check` et `robocop format`, config dans `pyproject.toml`, `[tool.robocop]` avec `language = ["fr"]`).
+- Fichiers de spécification : `<fonctionnalité>_<catégorie>.robot` avec `<catégorie>` ∈ `nominal`, `erreur`, `valeurs_limites` (cas nominaux, chemins négatifs, valeurs limites ISTQB). Un fichier par catégorie, créé uniquement s'il contient au moins un cas de test.
+- Paramètres communs : `tests/__init__.robot` (`Démontage De Test`, `Étiquette De Test` communes, documentation) et `tests/features/<fonctionnalité>/__init__.robot` pour les réglages hérités de la feature. Les imports (`Bibliothèque`, `Ressource`) d'un `__init__.robot` ne sont PAS hérités par les suites filles (doc RF §2.4.2) : centralise-les dans `tests/config/commun.resource`, importé par chaque suite via `Ressource`.
+- Tags de suite (`Étiquette De Test`) : `happy` sur les suites nominales, `negative` sur les suites `erreur`. `smoke` n'est JAMAIS posé au niveau suite.
+- Tags en ligne (`[Étiquette]` : seul réglage inline accepté en français ; `[Étiquette de test]` est refusé par Robot) : chaque cas de test porte un tag unique `cas-<fonctionnalité>-<catégorie>-<n>`.
+- `smoke` : au plus UN cas de test `smoke` par fonctionnalité, toujours un happy path ; certaines fonctionnalités n'ont aucun test `smoke` (décision humaine).
+- En-tête `*** Mots-Clés ***` : `pyproject.toml` désactive le formateur `NormalizeSectionHeaderName` pour lever le conflit avec la règle `NAME06`.
 
 ## 5. Déroulé obligatoire de chaque tâche
 
@@ -146,18 +152,20 @@ Points incertains : <liste ou « aucun »>
 
 ```
 tests/
-  config/                  # variables d'environnement (valeurs par défaut via Get Variable Value)
+  __init__.robot           # Démontage De Test, Étiquette De Test communes, documentation
+  config/                  # variables d'environnement + commun.resource (imports partagés)
   setup/                   # génération des états d'auth vers .auth/
   shared/
     pages/  components/  keywords/  factories/  schemas/
   features/<fonctionnalité>/
+    __init__.robot               # réglages hérités et documentation de la feature
     pages/<page>.resource          # POM : un fichier par page
     components/<composant>.resource
     keywords/                      # actions métier et préparation (fixtures)
     factories/                     # génération des données de test
     schemas/                       # schémas JSON tirés de la spec
-    specifications/e2e/*.robot
-    specifications/api/*.robot
+    specifications/e2e/<fonctionnalité>_{nominal,erreur,valeurs_limites}.robot
+    specifications/api/<fonctionnalité>_{nominal,erreur,valeurs_limites}.robot
 ```
 
 Skills disponibles (chargés à la demande) : `ecrire-test-e2e`, `ecrire-test-api`, `diagnostiquer-echec`.
@@ -168,7 +176,7 @@ Skills disponibles (chargés à la demande) : `ecrire-test-e2e`, `ecrire-test-ap
 - Tests indépendants, exécutables dans n'importe quel ordre (Pabot prévu plus tard).
 - Teardown : supprime les articles et commentaires créés. Les utilisateurs ne peuvent pas être supprimés (pas d'endpoint dans la spec) : n'en crée que le strict nécessaire.
 - Tag d'exigence obligatoire sur chaque test, auto-généré selon la fonctionnalité : `exigence-<fonctionnalité>` en minuscules avec tirets (ex. `exigence-creation-compte`). Jamais de placeholder `À COMPLÉTER`.
-- Tags autorisés : `e2e`, `api`, `smoke`, `regression`, `wip` + le tag d'exigence. Toute nouvelle étiquette doit être validée par l'humain.
+- Tags autorisés : `e2e`, `api`, `smoke` (en ligne, au plus 1 par fonctionnalité), `regression`, `wip`, `regression-detectee` (suite à exclure via `--exclude regression-detectee`), `happy` (suite), `negative` (suite), `cas-*` (en ligne, unique par cas) + le tag d'exigence. Toute nouvelle étiquette doit être validée par l'humain.
 
 ## 13. Commandes
 

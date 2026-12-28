@@ -1,16 +1,14 @@
 Language: French
 
 *** Paramètres ***
-Documentation             Cas de test du endpoint de récupération de l'utilisateur courant (GET /api/user).
+Documentation             Cas de test nominal du endpoint de récupération de l'utilisateur courant (GET /api/user).
 
-Bibliothèque              Collections
-Ressource                 ../../../../config/variables.resource
+Ressource                 ../../../../config/commun.resource
 Ressource                 ../../../authentification/factories/utilisateur.resource
 
 Mise En Place De Suite    Préparer Le Compte Et Le Jeton De Test
-Démontage De Suite        Nettoyer La Session API
 
-Étiquette De Test         api    smoke    exigence-utilisateur-courant
+Étiquette De Test         happy    exigence-utilisateur-courant
 
 
 *** Variables ***
@@ -24,6 +22,7 @@ ${RÉPONSE_UTILISATEUR_COURANT}    ${None}
 Un Utilisateur Authentifié Peut Récupérer Ses Informations
     [Documentation]    Un appel GET /api/user avec un jeton valide renvoie 200
     ...    et les informations de l'utilisateur courant.
+    [Étiquette]    cas-utilisateur-courant-nominal-01
     Étant Donné Que Je Dispose D'un Compte Enregistré Et De Son Jeton
     Lorsque Je Récupère L'utilisateur Courant Via L'API
     Alors La Réponse A Le Statut 200
@@ -99,7 +98,3 @@ La Réponse Contient Une Image Nulle
     [Documentation]    Vérifie que le champ image est nul dans la réponse.
     ${image}=    Get Value From Json    ${RÉPONSE_UTILISATEUR_COURANT.json()}    $.user.image
     Should Be Equal As Strings    ${image}[0]    ${None}
-
-Nettoyer La Session API
-    [Documentation]    Ferme la session HTTP pour éviter les fuites de ressources.
-    Delete All Sessions

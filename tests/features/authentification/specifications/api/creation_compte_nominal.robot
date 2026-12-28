@@ -1,15 +1,12 @@
 Language: French
 
 *** Paramètres ***
-Documentation        Cas de test du endpoint de création de compte (POST /api/users).
+Documentation        Cas de test nominal du endpoint de création de compte (POST /api/users).
 
-Bibliothèque         Collections
-Ressource            ../../../../config/variables.resource
+Ressource            ../../../../config/commun.resource
 Ressource            ../../factories/utilisateur.resource
 
-Démontage De Test    Nettoyer La Session API
-
-Étiquette De Test    api    smoke    exigence-creation-compte-nominal
+Étiquette De Test    happy    exigence-creation-compte-nominal
 
 
 *** Variables ***
@@ -22,7 +19,7 @@ ${TOKEN_UTILISATEUR}            ${None}
 *** Cas De Test ***
 Un Nouvel Utilisateur Peut Créer Son Compte
     [Documentation]    Vérifie qu'un nouvel utilisateur peut créer son compte et que le compte est bien persisté.
-    [Étiquette]    exigence-creation-compte-nominal-01
+    [Étiquette]    smoke    cas-creation-compte-nominal-01
     Étant Donné Que Je Dispose D'un Utilisateur De Test Unique
     Quand Je Crée Le Compte Via L'API
     Alors La Réponse A Le Statut 201
@@ -96,7 +93,3 @@ Le Compte Est Vérifiable Via L'endpoint Utilisateur Courant
     Should Be Equal    ${username_récupéré}[0]    ${UTILISATEUR_TEST}[username]
     ${email_récupéré}=    Get Value From Json    ${réponse_get.json()}    $.user.email
     Should Be Equal    ${email_récupéré}[0]    ${UTILISATEUR_TEST}[email]
-
-Nettoyer La Session API
-    [Documentation]    Ferme la session HTTP pour éviter les fuites de ressources.
-    Delete All Sessions
