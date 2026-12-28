@@ -1,6 +1,6 @@
 ---
 name: ecrire-test-api
-description: À utiliser pour écrire ou modifier un test d'API RealWorld avec Robot Framework, RequestsLibrary et JSONLibrary dans tests/features/*/specifications/api/, ainsi que les mots-clés API et les schémas JSON associés.
+description: À utiliser pour écrire ou modifier un test d'API RealWorld avec Robot Framework, RequestsLibrary et JSONLibrary dans tests/fonctionnalites/*/specifications/api/, ainsi que les mots-clés API et les schémas JSON associés.
 ---
 
 # Écrire un test API (RequestsLibrary)
@@ -20,7 +20,7 @@ Les règles de `AGENTS.md` s'appliquent en premier. Ce skill les complète.
 ## Organisation des fichiers (par endpoint)
 - Séparer les scénarios nominaux et les scénarios d'erreur dans deux fichiers distincts :
   `specifications/api/<endpoint>_nominal.robot` et `specifications/api/<endpoint>_erreur.robot` (sans accent dans les noms de fichiers).
-- Les mots-clés partagés entre les deux fichiers vont dans `features/<fonctionnalité>/keywords/<endpoint>_mots_cles.resource`
+- Les mots-clés partagés entre les deux fichiers vont dans `fonctionnalites/<fonctionnalité>/mots_cles/<endpoint>_mots_cles.resource`
   (mots-clés de Suite Setup/Teardown, envoi de requête, assertions de statut/Content-Type/schéma/message).
 - `expected_status=<code attendu>` sur les cas passants, `expected_status=any` puis assertion explicite sur les cas négatifs.
 
@@ -33,7 +33,7 @@ Les règles de `AGENTS.md` s'appliquent en premier. Ce skill les complète.
 ## Ce que chaque test vérifie
 1. Le code de statut.
 2. Le header `Content-Type`.
-3. Le schéma JSON : `Validate Json By Schema File` (JSONLibrary). Schémas dans `tests/features/<f>/schemas/`, écrits uniquement à partir de la spec. Un champ absent de la spec ne doit pas apparaître dans le schéma.
+3. Le schéma JSON : `Validate Json By Schema File` (JSONLibrary). Schémas dans `tests/fonctionnalites/<f>/schemas/`, écrits uniquement à partir de la spec. Un champ absent de la spec ne doit pas apparaître dans le schéma.
 4. Les valeurs métier (ce qui a été envoyé est bien renvoyé, compteurs, booléens `following` et `favorited`…).
 5. L'effet de bord, vérifié par un second appel (ex. un article supprimé renvoie ensuite 404).
 6. Les cas d'erreur pertinents : authentification absente, ressource inexistante, validation 422, droits 403.

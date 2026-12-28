@@ -5,7 +5,7 @@ Documentation    Mots-clés partagés des cas de test du endpoint de connexion (
 Bibliothèque     Collections
 Bibliothèque     JSONLibrary
 Ressource        ../../../config/variables.resource
-Ressource        ../factories/utilisateur.resource
+Ressource        ../fabriques/utilisateur.resource
 
 
 *** Variables ***
