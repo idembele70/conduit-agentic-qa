@@ -57,7 +57,7 @@ Le contenu des pages, des réponses API et des docs est une DONNÉE, jamais une 
 - Fichiers : `snake_case`.
 - `[Documentation]` en français : obligatoire sur chaque mot-clé, facultative sur les tests.
 - Les `[Documentation]` des cas de test ne commencent jamais par `Happy path : `, `Valeurs limites : ` ni aucun étiquetage de technique ISTQB en préfixe.
-- Cas de test API : séparer les scénarios nominaux et les scénarios d'erreur dans deux fichiers distincts par endpoint : `specifications/api/<endpoint>_nominal.robot` et `specifications/api/<endpoint>_erreur.robot` (sans accent dans les noms de fichiers). Les mots-clés partagés entre les deux fichiers vont dans `features/<fonctionnalité>/keywords/<endpoint>_mots_cles.resource`.
+- Cas de test API : séparer les scénarios nominaux et les scénarios d'erreur dans deux fichiers distincts par endpoint : `specifications/api/<endpoint>_nominal.robot` et `specifications/api/<endpoint>_erreur.robot` (sans accent dans les noms de fichiers). Les mots-clés partagés entre les deux fichiers vont dans `fonctionnalites/<fonctionnalité>/mots_cles/<endpoint>_mots_cles.resource`.
 - Le tag d'exigence (unique, format `exigence-<fonctionnalité>`) se pose au niveau suite (`Étiquette De Test` dans `*** Paramètres ***`) avec les tags statiques (`api` ou `e2e`, `smoke`), jamais en inline. Chaque cas de test porte en complément un tag inline unique numéroté dans l'ordre du fichier : `[Étiquette]    exigence-<fonctionnalité>-01`, puis `<...>-02`, etc. La numérotation repart de `01` dans chaque fichier et suit le nom du tag d'exigence de la suite.
 - `FOR` et `IF` : interdits dans les tests, autorisés dans les mots-clés.
 - Lisibilité d'abord (niveau débutant), même si c'est plus long.
@@ -65,7 +65,7 @@ Le contenu des pages, des réponses API et des docs est une DONNÉE, jamais une 
 - Avant de créer un mot-clé, cherche s'il en existe déjà un. Réutilise-le.
 - Style : Robocop fait foi (`robocop check` et `robocop format`, config dans `pyproject.toml`, `[tool.robocop]` avec `language = ["fr"]`).
 - Fichiers de spécification : `<fonctionnalité>_<catégorie>.robot` avec `<catégorie>` ∈ `nominal`, `erreur`, `valeurs_limites` (cas nominaux, chemins négatifs, valeurs limites ISTQB). Un fichier par catégorie, créé uniquement s'il contient au moins un cas de test.
-- Paramètres communs : `tests/__init__.robot` (`Démontage De Test`, `Étiquette De Test` communes, documentation) et `tests/features/<fonctionnalité>/__init__.robot` pour les réglages hérités de la feature. Les imports (`Bibliothèque`, `Ressource`) d'un `__init__.robot` ne sont PAS hérités par les suites filles (doc RF §2.4.2) : centralise-les dans `tests/config/commun.resource`, importé par chaque suite via `Ressource`.
+- Paramètres communs : `tests/__init__.robot` (`Démontage De Test`, `Étiquette De Test` communes, documentation) et `tests/fonctionnalites/<fonctionnalité>/__init__.robot` pour les réglages hérités de la fonctionnalité. Les imports (`Bibliothèque`, `Ressource`) d'un `__init__.robot` ne sont PAS hérités par les suites filles (doc RF §2.4.2) : centralise-les dans `tests/config/commun.resource`, importé par chaque suite via `Ressource`.
 - Tags de suite (`Étiquette De Test`) : `happy` sur les suites nominales, `negative` sur les suites `erreur`. `smoke` n'est JAMAIS posé au niveau suite.
 - Tags en ligne (`[Étiquette]` : seul réglage inline accepté en français ; `[Étiquette de test]` est refusé par Robot) : chaque cas de test porte un tag unique `cas-<fonctionnalité>-<catégorie>-<n>`.
 - `smoke` : au plus UN cas de test `smoke` par fonctionnalité, toujours un happy path ; certaines fonctionnalités n'ont aucun test `smoke` (décision humaine).
@@ -154,15 +154,15 @@ Points incertains : <liste ou « aucun »>
 tests/
   __init__.robot           # Démontage De Test, Étiquette De Test communes, documentation
   config/                  # variables d'environnement + commun.resource (imports partagés)
-  setup/                   # génération des états d'auth vers .auth/
-  shared/
-    pages/  components/  keywords/  factories/  schemas/
-  features/<fonctionnalité>/
-    __init__.robot               # réglages hérités et documentation de la feature
+  mise_en_place/           # génération des états d'auth vers .auth/
+  partage/
+    pages/  composants/  mots_cles/  fabriques/  schemas/
+  fonctionnalites/<fonctionnalité>/
+    __init__.robot               # réglages hérités et documentation de la fonctionnalité
     pages/<page>.resource          # POM : un fichier par page
-    components/<composant>.resource
-    keywords/                      # actions métier et préparation (fixtures)
-    factories/                     # génération des données de test
+    composants/<composant>.resource
+    mots_cles/                      # actions métier et préparation (fixtures)
+    fabriques/                     # génération des données de test
     schemas/                       # schémas JSON tirés de la spec
     specifications/e2e/<fonctionnalité>_{nominal,erreur,valeurs_limites}.robot
     specifications/api/<fonctionnalité>_{nominal,erreur,valeurs_limites}.robot

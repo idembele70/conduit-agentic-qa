@@ -1,6 +1,6 @@
 ---
 name: ecrire-test-e2e
-description: À utiliser pour écrire ou modifier un test E2E (UI) RealWorld avec Robot Framework et Browser Library dans tests/features/*/specifications/e2e/, ainsi que les pages, composants et mots-clés UI associés.
+description: À utiliser pour écrire ou modifier un test E2E (UI) RealWorld avec Robot Framework et Browser Library dans tests/fonctionnalites/*/specifications/e2e/, ainsi que les pages, composants et mots-clés UI associés.
 ---
 
 # Écrire un test E2E (Browser Library)
@@ -37,12 +37,12 @@ Soumis à validation : `Wait Until Keyword Succeeds`.
 Interdit : `Sleep`, et toute lecture du DOM suivie d'une comparaison sans opérateur d'assertion.
 
 ## POM (un fichier par page)
-- `tests/features/<f>/pages/<page>.resource` : sélecteurs en `*** Variables ***` et mots-clés d'action ou de vérification de la page.
-- Les éléments partagés (en-tête, navigation) vont dans `tests/shared/components/`.
+- `tests/fonctionnalites/<f>/pages/<page>.resource` : sélecteurs en `*** Variables ***` et mots-clés d'action ou de vérification de la page.
+- Les éléments partagés (en-tête, navigation) vont dans `tests/partage/composants/`.
 - Le test n'appelle que des mots-clés métier en Gherkin, jamais directement Browser.
 
 ## Tests hybrides
-- Les données préalables (utilisateur, article…) se préparent par l'API (RequestsLibrary) dans le setup, en réutilisant les mots-clés de `tests/features/*/keywords/` ou de `tests/shared/keywords/`.
+- Les données préalables (utilisateur, article…) se préparent par l'API (RequestsLibrary) dans le setup, en réutilisant les mots-clés de `tests/fonctionnalites/*/mots_cles/` ou de `tests/partage/mots_cles/`.
 - La vérification se fait dans l'UI.
 - Le teardown supprime par l'API ce qui a été créé (articles, commentaires).
 
