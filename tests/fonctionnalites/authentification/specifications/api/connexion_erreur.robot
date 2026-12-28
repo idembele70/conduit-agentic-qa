@@ -2,7 +2,7 @@ Language: French
 *** Paramètres ***
 Documentation             Cas de test d'erreur du endpoint de connexion (POST /api/users/login).
 
-Ressource                 ../../../../config/variables.resource
+Ressource                 ../../../../config/api_config.resource
 Ressource                 ../../mots_cles/connexion_mots_cles.resource
 
 Mise En Place De Suite    Préparer Le Compte De Connexion

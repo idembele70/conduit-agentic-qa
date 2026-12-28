@@ -5,8 +5,8 @@ Documentation            Cas de test négatifs du endpoint de création de compt
 ...                      rejet d'un nom d'utilisateur ou d'une adresse e-mail déjà utilisé.
 ...                      Attendu selon la spec : 409 Conflict avec « has already been taken ».
 
-Ressource                ../../../../config/commun.resource
-Ressource                ../../fabriques/utilisateur.resource
+Ressource                ../../../../config/api_config.resource
+Ressource                ../../donnees/utilisateur.resource
 
 Mise En Place De Test    Préparer Le Compte De Référence
 

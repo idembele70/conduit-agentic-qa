@@ -3,8 +3,8 @@ Language: French
 *** Paramètres ***
 Documentation        Cas de test nominal du endpoint de création de compte (POST /api/users).
 
-Ressource            ../../../../config/commun.resource
-Ressource            ../../fabriques/utilisateur.resource
+Ressource            ../../../../config/api_config.resource
+Ressource            ../../donnees/utilisateur.resource
 
 Étiquette De Test    happy    exigence-creation-compte-nominal
 

@@ -3,8 +3,8 @@ Language: French
 *** Paramètres ***
 Documentation             Cas de test nominal du endpoint de récupération de l'utilisateur courant (GET /api/user).
 
-Ressource                 ../../../../config/commun.resource
-Ressource                 ../../../authentification/fabriques/utilisateur.resource
+Ressource                 ../../../../config/api_config.resource
+Ressource                 ../../../authentification/donnees/utilisateur.resource
 
 Mise En Place De Suite    Préparer Le Compte Et Le Jeton De Test
 

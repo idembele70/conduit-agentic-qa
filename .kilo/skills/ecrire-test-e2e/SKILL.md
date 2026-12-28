@@ -38,11 +38,11 @@ Interdit : `Sleep`, et toute lecture du DOM suivie d'une comparaison sans opéra
 
 ## POM (un fichier par page)
 - `tests/fonctionnalites/<f>/pages/<page>.resource` : sélecteurs en `*** Variables ***` et mots-clés d'action ou de vérification de la page.
-- Les éléments partagés (en-tête, navigation) vont dans `tests/partage/composants/`.
+- Les éléments partagés (en-tête, navigation) vont dans `tests/communs/composants/`.
 - Le test n'appelle que des mots-clés métier en Gherkin, jamais directement Browser.
 
 ## Tests hybrides
-- Les données préalables (utilisateur, article…) se préparent par l'API (RequestsLibrary) dans le setup, en réutilisant les mots-clés de `tests/fonctionnalites/*/mots_cles/` ou de `tests/partage/mots_cles/`.
+- Les données préalables (utilisateur, article…) se préparent par l'API (RequestsLibrary) dans le setup, en réutilisant les mots-clés de `tests/fonctionnalites/*/mots_cles/` ou de `tests/communs/mots_cles/`.
 - La vérification se fait dans l'UI.
 - Le teardown supprime par l'API ce qui a été créé (articles, commentaires).
 
