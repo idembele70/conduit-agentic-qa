@@ -26,9 +26,9 @@ Un Nouvel Utilisateur Peut Créer Son Compte Depuis La Page D'inscription
     Et Que J'Ouvre La Page D'inscription
     Lorsque Je Remplis Le Formulaire D'inscription Avec Cet Utilisateur
     Et Que Je Soumets Le Formulaire D'inscription
-    Alors Je Suis Redirigé Vers La Page D'accueil
-    Et Mon Nom D'utilisateur Est Visible Dans L'en-tête
+    Alors Mon Nom D'utilisateur Est Visible Dans L'en-tête
     Et Le Lien D'inscription N'Est Plus Visible Dans L'en-tête
+    Et Je Suis Redirigé Vers La Page D'accueil
 
 
 *** Mots-Clés ***

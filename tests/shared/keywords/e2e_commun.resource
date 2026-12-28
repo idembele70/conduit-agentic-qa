@@ -8,8 +8,8 @@ Ressource        ../../config/e2e_config.resource
 
 *** Mots-Clés ***
 Ouvrir Une Session Navigateur
-    [Documentation]    Ouvre un navigateur Chromium (headed par défaut,
-    ...    headless avec --variable NAVIGATEUR_HEADLESS:True), un contexte sans état
+    [Documentation]    Ouvre un navigateur Chromium (headless par défaut,
+    ...    affichage avec --variable NAVIGATEUR_HEADLESS:False), un contexte sans état
     ...    avec les traces activées en cas d'échec et une page vierge.
     New Browser    chromium    headless=${NAVIGATEUR_HEADLESS}
     New Context    tracing=True
