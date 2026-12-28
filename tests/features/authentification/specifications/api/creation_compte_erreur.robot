@@ -10,7 +10,7 @@ Ressource                ../../factories/utilisateur.resource
 
 Mise En Place De Test    Préparer Le Compte De Référence
 
-Étiquette De Test        regression    negative    exigence-creation-compte
+Étiquette De Test        regression    negative    regression-detectee    exigence-creation-compte-erreur
 
 
 *** Variables ***
@@ -64,15 +64,15 @@ Préparer Le Compte De Référence
     ${réponse}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
     Should Be Equal As Integers    ${réponse.status_code}    201
 
-Étant Donné Que Je Dispose D'un Compte De Référence Enregistré
+Je Dispose D'un Compte De Référence Enregistré
     [Documentation]    Vérifie que le compte de référence créé en mise en place est disponible.
     Should Not Be Equal    ${COMPTE_RÉFÉRENCE}[email]    ${EMPTY}
 
-Quand Je Tente De Créer Un Compte Avec Le Nom D'Utilisateur Du Compte De Référence
+Je Tente De Créer Un Compte Avec Le Nom D'Utilisateur Du Compte De Référence
     [Documentation]    Envoie une inscription avec le username du compte de référence et un e-mail inédit.
     Envoyer L'Inscription Avec Le Champ En Doublon    username
 
-Quand Je Tente De Créer Un Compte Avec L'Adresse E-Mail Du Compte De Référence
+Je Tente De Créer Un Compte Avec L'Adresse E-Mail Du Compte De Référence
     [Documentation]    Envoie une inscription avec l'e-mail du compte de référence et un username inédit.
     Envoyer L'Inscription Avec Le Champ En Doublon    email
 

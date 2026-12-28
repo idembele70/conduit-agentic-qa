@@ -176,7 +176,7 @@ Skills disponibles (chargés à la demande) : `ecrire-test-e2e`, `ecrire-test-ap
 - Tests indépendants, exécutables dans n'importe quel ordre (Pabot prévu plus tard).
 - Teardown : supprime les articles et commentaires créés. Les utilisateurs ne peuvent pas être supprimés (pas d'endpoint dans la spec) : n'en crée que le strict nécessaire.
 - Tag d'exigence obligatoire sur chaque test, auto-généré selon la fonctionnalité : `exigence-<fonctionnalité>` en minuscules avec tirets (ex. `exigence-creation-compte`). Jamais de placeholder `À COMPLÉTER`.
-- Tags autorisés : `e2e`, `api`, `smoke` (en ligne, au plus 1 par fonctionnalité), `regression`, `wip`, `happy` (suite), `negative` (suite), `cas-*` (en ligne, unique par cas) + le tag d'exigence. Toute nouvelle étiquette doit être validée par l'humain.
+- Tags autorisés : `e2e`, `api`, `smoke` (en ligne, au plus 1 par fonctionnalité), `regression`, `wip`, `regression-detectee` (suite à exclure via `--exclude regression-detectee`), `happy` (suite), `negative` (suite), `cas-*` (en ligne, unique par cas) + le tag d'exigence. Toute nouvelle étiquette doit être validée par l'humain.
 
 ## 13. Commandes
 

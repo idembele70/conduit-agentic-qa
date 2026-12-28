@@ -6,7 +6,7 @@ Documentation        Cas de test nominal du endpoint de création de compte (POS
 Ressource            ../../../../config/commun.resource
 Ressource            ../../factories/utilisateur.resource
 
-Étiquette De Test    happy    exigence-creation-compte
+Étiquette De Test    happy    exigence-creation-compte-nominal
 
 
 *** Variables ***
