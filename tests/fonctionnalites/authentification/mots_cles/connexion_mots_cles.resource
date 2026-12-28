@@ -3,7 +3,7 @@ Language: French
 Documentation    Mots-clés partagés des cas de test du endpoint de connexion (POST /api/users/login).
 
 Ressource        ../../../config/api_config.resource
-Ressource        ../factories/utilisateur.resource
+Ressource        ../donnees/utilisateur.resource
 
 
 *** Variables ***

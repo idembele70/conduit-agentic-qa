@@ -3,9 +3,9 @@ Language: French
 *** Paramètres ***
 Documentation        Cas de test nominal E2E de création de compte via l'interface d'inscription.
 
-Ressource            ../../../../shared/keywords/e2e_commun.resource
-Ressource            ../../factories/utilisateur.resource
-Ressource            ../../../../shared/components/en_tete.resource
+Ressource            ../../../../communs/mots_cles/e2e_commun.resource
+Ressource            ../../donnees/utilisateur.resource
+Ressource            ../../../../communs/composants/en_tete.resource
 Ressource            ../../pages/inscription.resource
 
 Démontage De Test    Fermer Le Navigateur

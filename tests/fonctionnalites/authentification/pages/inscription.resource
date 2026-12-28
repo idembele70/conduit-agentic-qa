@@ -3,7 +3,7 @@ Language: French
 *** Paramètres ***
 Documentation    Page d'inscription (Sign up) de l'application RealWorld.
 
-Ressource        ../../../shared/keywords/e2e_commun.resource
+Ressource        ../../../communs/mots_cles/e2e_commun.resource
 
 
 *** Variables ***

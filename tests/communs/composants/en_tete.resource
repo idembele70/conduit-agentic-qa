@@ -3,7 +3,7 @@ Language: French
 *** Paramètres ***
 Documentation    Éléments partagés de l'en-tête de navigation de l'application RealWorld.
 
-Ressource        ../keywords/e2e_commun.resource
+Ressource        ../mots_cles/e2e_commun.resource
 
 
 *** Variables ***
