@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug E2E : headed + presenter mode",
+            "type": "robotcode",
+            "request": "launch",
+            "purpose": "test-profile",
+            "target": ".",
+            "cwd": "${workspaceFolder}",
+            "outputDir": "results",
+            "variables": {
+                "NAVIGATEUR_HEADLESS": "False",
+                "PRESENTER_MODE: dict": "{ 'duration':'1s', 'width':'4px', 'style':'solid', 'color':'green' }"
+            }
+        },
+        {
+            "name": "Debug E2E : headed sans presenter mode",
+            "type": "robotcode",
+            "request": "launch",
+            "purpose": "test-profile",
+            "target": ".",
+            "cwd": "${workspaceFolder}",
+            "outputDir": "results",
+            "variables": {
+                "NAVIGATEUR_HEADLESS": "False",
+                "PRESENTER_MODE": "False"
+            }
+        },
+        {
+            "name": "E2E : headless sans presenter mode",
+            "type": "robotcode",
+            "request": "launch",
+            "purpose": "test-profile",
+            "target": ".",
+            "cwd": "${workspaceFolder}",
+            "outputDir": "results",
+            "variables": {
+                "NAVIGATEUR_HEADLESS": "True",
+                "PRESENTER_MODE": "False"
+            }
+        }
+    ]
+}
