@@ -3,12 +3,16 @@ Language: French
 *** Paramètres ***
 Documentation             Cas de test nominal du endpoint de connexion (POST /api/users/login).
 
-Ressource                 ../../../../communs/mots_cles/api_commun.resource
+Ressource                 ../../../../config/api_config.resource
 Ressource                 ../../mots_cles/connexion_mots_cles.resource
 
 Mise En Place De Suite    Préparer Le Compte De Connexion
 
 Étiquette De Test         happy    exigence-connexion
+
+
+*** Variables ***
+${CHEMIN_SCHEMA_UTILISATEUR}    ${CURDIR}/../../schemas/utilisateur.json
 
 
 *** Cas De Test ***
@@ -34,11 +38,41 @@ Je Me Connecte Avec Les Identifiants Du Compte
     VAR    &{identifiants}=    email=${UTILISATEUR_TEST}[email]    password=${UTILISATEUR_TEST}[password]
     VAR    &{corps_connexion}=    user=${identifiants}
     ${réponse}=    POST On Session    api    /users/login    json=${corps_connexion}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_CONNEXION}=    ${réponse}    scope=SUITE
+
+La Réponse Respecte Le Schéma Utilisateur De La Spec
+    [Documentation]    Valide que la réponse JSON correspond au schéma utilisateur défini dans la spec.
+    VAR    ${corps_json}=    ${RÉPONSE_CONNEXION.json()}
+    Validate Json By Schema File    ${corps_json}    ${CHEMIN_SCHEMA_UTILISATEUR}
+
+La Réponse Contient Le Nom D'Utilisateur Du Compte
+    [Documentation]    Vérifie que le nom d'utilisateur retourné correspond au compte utilisé pour la connexion.
+    ${username_reçu}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.username
+    Should Be Equal    ${username_reçu}[0]    ${UTILISATEUR_TEST}[username]
+
+La Réponse Contient L'Adresse E-Mail Du Compte
+    [Documentation]    Vérifie que l'adresse e-mail retournée correspond au compte utilisé pour la connexion.
+    ${email_reçu}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.email
+    Should Be Equal    ${email_reçu}[0]    ${UTILISATEUR_TEST}[email]
+
+La Réponse Contient Un Jeton D'Authentification Non Vide
+    [Documentation]    Vérifie que le jeton d'authentification est présent et non vide.
+    ${token}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.token
+    Should Not Be Empty    ${token}[0]
+
+La Réponse Contient Une Biographie Nulle
+    [Documentation]    Vérifie que le champ bio est nul dans la réponse.
+    ${bio}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.bio
+    Should Be Equal As Strings    ${bio}[0]    ${None}
+
+La Réponse Contient Une Image Nulle
+    [Documentation]    Vérifie que le champ image est nul dans la réponse.
+    ${image}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.image
+    Should Be Equal As Strings    ${image}[0]    ${None}
 
 La Réponse Permet De Récupérer L'Utilisateur Courant Avec Le Jeton De Connexion
     [Documentation]    Vérifie l'effet de bord : le jeton de connexion permet d'appeler GET /api/user sur le compte.
-    ${token}=    Get Value From Json    ${RÉPONSE_API.json()}    $.user.token
+    ${token}=    Get Value From Json    ${RÉPONSE_CONNEXION.json()}    $.user.token
     VAR    &{headers_auth}=    Authorization=Token ${token}[0]
     ${réponse_user}=    GET On Session    api    /user    headers=${headers_auth}    expected_status=any
     ${statut_user}=    Convert To String    ${réponse_user.status_code}

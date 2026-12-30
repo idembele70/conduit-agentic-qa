@@ -5,7 +5,7 @@ Documentation            Cas de test négatifs du endpoint de création de compt
 ...                      rejet d'un nom d'utilisateur ou d'une adresse e-mail déjà utilisé.
 ...                      Attendu selon la spec : 409 Conflict avec « has already been taken ».
 
-Ressource                ../../../../communs/mots_cles/api_commun.resource
+Ressource                ../../../../config/api_config.resource
 Ressource                ../../donnees/utilisateur.resource
 
 Mise En Place De Test    Préparer Le Compte De Référence
@@ -14,8 +14,10 @@ Mise En Place De Test    Préparer Le Compte De Référence
 
 
 *** Variables ***
-${COMPTE_RÉFÉRENCE}    ${None}
-${CHAMP_EN_DOUBLON}    ${None}
+${CHEMIN_SCHEMA_ERREUR}    ${CURDIR}/../../schemas/erreur.json
+${COMPTE_RÉFÉRENCE}        ${None}
+${RÉPONSE_ERREUR}          ${None}
+${CHAMP_EN_DOUBLON}        ${None}
 
 
 *** Cas De Test ***
@@ -94,28 +96,37 @@ Envoyer L'Inscription Avec Le Champ En Doublon
     END
     VAR    &{corps_requete}=    user=${corps_utilisateur}
     ${réponse}=    POST On Session    api    /users    json=${corps_requete}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_ERREUR}=    ${réponse}    scope=SUITE
     VAR    ${CHAMP_EN_DOUBLON}=    ${champ}    scope=SUITE
 
 La Réponse A Le Statut 409
     [Documentation]    Vérifie que le code de statut HTTP est 409 Conflict.
-    Should Be Equal As Integers    ${RÉPONSE_API.status_code}    409
+    Should Be Equal As Integers    ${RÉPONSE_ERREUR.status_code}    409
+
+Le Type De Contenu De La Réponse Est Application/Json
+    [Documentation]    Vérifie que l'en-tête Content-Type est application/json.
+    ${content_type}=    Get From Dictionary    ${RÉPONSE_ERREUR.headers}    Content-Type
+    Should Contain    ${content_type}    application/json
+
+La Réponse Respecte Le Schéma Erreur De La Spec
+    [Documentation]    Valide que le corps JSON correspond au modèle GenericErrorModel de la spec.
+    Validate Json By Schema File    ${RÉPONSE_ERREUR.json()}    ${CHEMIN_SCHEMA_ERREUR}
 
 La Réponse Contient L'Erreur De Doublon Sur Le Champ En Conflit
     [Documentation]    Vérifie le message « has already been taken » sur le champ unique en doublon.
-    ${messages}=    Get Value From Json    ${RÉPONSE_API.json()}    $.errors.${CHAMP_EN_DOUBLON}
+    ${messages}=    Get Value From Json    ${RÉPONSE_ERREUR.json()}    $.errors.${CHAMP_EN_DOUBLON}
     Should Not Be Empty    ${messages}
     Should Be Equal    ${messages}[0]    has already been taken
 
 La Réponse Ne Contient Que La Clé Errors
     [Documentation]    Vérifie que la racine du JSON ne contient que la clé errors, sans objet user ni jeton.
-    ${clés_racine}=    Get Dictionary Keys    ${RÉPONSE_API.json()}
+    ${clés_racine}=    Get Dictionary Keys    ${RÉPONSE_ERREUR.json()}
     Length Should Be    ${clés_racine}    1
     Should Be Equal    ${clés_racine}[0]    errors
 
 L'Objet Errors Ne Contient Que Le Champ En Conflit
     [Documentation]    Vérifie que errors ne contient que la clé du champ en doublon.
-    ${erreurs}=    Get Value From Json    ${RÉPONSE_API.json()}    $.errors
+    ${erreurs}=    Get Value From Json    ${RÉPONSE_ERREUR.json()}    $.errors
     ${clés_erreurs}=    Get Dictionary Keys    ${erreurs}[0]
     Length Should Be    ${clés_erreurs}    1
     Should Be Equal    ${clés_erreurs}[0]    ${CHAMP_EN_DOUBLON}
