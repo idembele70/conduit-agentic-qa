@@ -5,6 +5,7 @@ Documentation             Cas de test nominal E2E de connexion via l'interface d
 
 Ressource                 ../../../../communs/mots_cles/e2e_commun.resource
 Ressource                 ../../../../communs/composants/en_tete.resource
+Ressource                 ../../../../communs/pages/accueil_page.resource
 Ressource                 ../../pages/connexion.resource
 Ressource                 ../../mots_cles/connexion_mots_cles.resource
 
@@ -13,10 +14,6 @@ Démontage De Suite        Nettoyer La Session API
 Démontage De Test         Fermer Le Navigateur
 
 Étiquette De Test         e2e    happy    exigence-connexion
-
-
-*** Variables ***
-${UTILISATEUR_TEST}    ${None}
 
 
 *** Cas De Test ***
@@ -45,11 +42,3 @@ Je Remplis Le Formulaire De Connexion Avec Cet Utilisateur
 Je Soumets Le Formulaire De Connexion
     [Documentation]    Valide le formulaire de connexion.
     Soumettre Le Formulaire De Connexion
-
-Je Suis Redirigé Vers La Page D'accueil
-    [Documentation]    Vérifie que la connexion redirige vers la page d'accueil.
-    Get Url    ==    ${FRONT_URL}/
-
-Mon Nom D'utilisateur Est Visible Dans L'en-tête
-    [Documentation]    Vérifie que l'en-tête affiche le nom d'utilisateur du compte connecté.
-    Le Nom D'utilisateur Connecté Est Visible Dans L'en-tête    ${UTILISATEUR_TEST}[username]
