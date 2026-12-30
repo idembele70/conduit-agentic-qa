@@ -3,7 +3,7 @@ Language: French
 *** Paramètres ***
 Documentation    Cette ressource fournit des mots-clés pour la génération de données d'utilisateurs de test.
 
-Bibliothèque     DateTime
+Ressource        ../../../config/commun.resource
 
 
 *** Variables ***
@@ -20,9 +20,8 @@ Je Dispose D'un Utilisateur De Test Unique
 
 Générer Un Utilisateur De Test
     [Documentation]    Génère un utilisateur de test avec un identifiant unique
-    ...    (préfixe qa_1710_ + horodatage) et un e-mail au domaine invalid.invalid.
-    ${horodatage}    Get Current Date    result_format=%Y%m%d%H%M%S
-    VAR    ${identifiant_unique}    ${PREFIXE_IDENTIFIANT}${horodatage}
+    ...    (préfixe qa_1710_ + horodatage + aléa) et un e-mail au domaine invalid.invalid.
+    ${identifiant_unique}    Générer Une Valeur Unique    ${PREFIXE_IDENTIFIANT}
     VAR    ${nom_utilisateur}    ${identifiant_unique}
     VAR    ${adresse_e_mail}    ${identifiant_unique}@${DOMAINE_E_MAIL_TEST}
     VAR    ${mot_de_passe}    MotDePasseTest123!
@@ -30,3 +29,10 @@ Générer Un Utilisateur De Test
     ...    email=${adresse_e_mail}
     ...    password=${mot_de_passe}
     RETURN    ${utilisateur}
+
+Générer Une Valeur Unique
+    [Documentation]    Génère une valeur de test préfixée et suffixée d'un horodatage et d'un aléa numérique.
+    [Arguments]    ${préfixe}
+    ${horodatage}    Get Current Date    result_format=%Y%m%d%H%M%S
+    ${aléa}    Generate Random String    8    [NUMBERS]
+    RETURN    ${préfixe}${horodatage}${aléa}
