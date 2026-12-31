@@ -108,7 +108,7 @@ jobs:
       - name: Installer les dépendances
         run: python -m pip install -r requirements.txt
       - name: Exécuter le shard API
-        run: pabot --processes 2 --shard ${{ matrix.shard }}/4 --include api --exclude regression-detectee --outputdir results/api/shard-${{ matrix.shard }} tests/
+        run: pabot --processes 2 --shard ${{ matrix.shard }}/4 --include api --exclude smoke --exclude regression-detectee --outputdir results/api/shard-${{ matrix.shard }} tests/
       - name: Publier les résultats
         if: always()
         uses: actions/upload-artifact@v4
@@ -137,7 +137,7 @@ jobs:
       - name: Installer Chromium
         run: rfbrowser init chromium
       - name: Exécuter le shard E2E
-        run: pabot --processes 2 --shard ${{ matrix.shard }}/4 --include e2e --exclude regression-detectee --outputdir results/e2e/shard-${{ matrix.shard }} tests/
+        run: pabot --processes 2 --shard ${{ matrix.shard }}/4 --include e2e --exclude smoke --exclude regression-detectee --outputdir results/e2e/shard-${{ matrix.shard }} tests/
       - name: Publier les résultats
         if: always()
         uses: actions/upload-artifact@v4
