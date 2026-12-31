@@ -1,13 +1,13 @@
 Language: French
 
 *** Paramètres ***
-Documentation             Cas de test nominal du endpoint de récupération de l'utilisateur courant (GET /api/user).
+Documentation            Cas de test nominal du endpoint de récupération de l'utilisateur courant (GET /api/user).
 
-Ressource                 ../../../../communs/mots_cles/api_commun.resource
+Ressource                ../../../../communs/mots_cles/api_commun.resource
 
-Mise En Place De Suite    Préparer Le Compte Et Le Jeton De Test
+Mise En Place De Test    Préparer Le Compte Et Le Jeton De Test
 
-Étiquette De Test         happy    exigence-utilisateur-courant
+Étiquette De Test        happy    exigence-utilisateur-courant
 
 
 *** Cas De Test ***
@@ -29,15 +29,15 @@ Un Utilisateur Authentifié Peut Récupérer Ses Informations
 
 *** Mots-Clés ***
 Préparer Le Compte Et Le Jeton De Test
-    [Documentation]    Enregistre un compte de test unique via l'API et conserve son jeton pour la suite.
+    [Documentation]    Enregistre un compte de test unique via l'API et conserve son jeton pour le test.
     ${jeton}=    Enregistrer Un Compte Et Récupérer Son Jeton
-    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=SUITE
+    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=TEST
 
 Je Récupère L'utilisateur Courant Via L'API
     [Documentation]    Envoie une requête GET /api/user avec l'en-tête Authorization: Token.
     VAR    &{headers_auth}=    Authorization=Token ${JETON_UTILISATEUR}
     ${réponse}=    GET On Session    api    /user    headers=${headers_auth}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
 
 La Réponse Contient Le Jeton D'authentification Utilisé
     [Documentation]    Vérifie que le jeton retourné correspond à celui utilisé pour l'authentification.

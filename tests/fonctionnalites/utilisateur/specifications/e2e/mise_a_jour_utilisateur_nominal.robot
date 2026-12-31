@@ -4,7 +4,7 @@ Language: French
 Documentation            Cas de test nominaux E2E de mise à jour des informations de l'utilisateur,
 ...                      un cas par champ modifiable du formulaire « Your Settings ».
 
-Ressource                ../../../../communs/mots_cles/e2e_commun.resource
+Ressource                ../../../../communs/mots_cles/e2e_api_commun.resource
 Ressource                ../../../../communs/composants/en_tete.resource
 Ressource                ../../../authentification/pages/connexion.resource
 Ressource                ../../pages/parametres.resource
@@ -121,8 +121,3 @@ Le Nouveau Mot De Passe Permet De Se Connecter
     Remplir Le Formulaire De Connexion    ${compte_mis_a_jour}
     Soumettre Le Formulaire De Connexion
     Mon Nom D'utilisateur Est Visible Dans L'en-tête
-
-Nettoyer La Session Navigateur Et API
-    [Documentation]    Ferme le navigateur et supprime la session HTTP utilisée pour la préparation.
-    Fermer Le Navigateur
-    Delete All Sessions

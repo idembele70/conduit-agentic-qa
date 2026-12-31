@@ -91,9 +91,9 @@ Un Utilisateur Authentifié Peut Mettre À Jour Son Mot De Passe
 *** Mots-Clés ***
 Préparer Un Compte Et Son Jeton
     [Documentation]    Enregistre un compte de test unique via l'API et conserve son jeton pour le test.
-    VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_UTILISATEUR}    scope=SUITE
+    VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_UTILISATEUR}    scope=TEST
     ${jeton}=    Enregistrer Un Compte Et Récupérer Son Jeton
-    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=SUITE
+    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=TEST
 
 Je Mets À Jour L'adresse E-Mail Via L'API
     [Documentation]    Envoie une requête PUT /api/user avec une nouvelle adresse e-mail unique.
@@ -109,12 +109,12 @@ Je Mets À Jour Le Nom D'utilisateur Via L'API
 Je Mets À Jour La Biographie Via L'API
     [Documentation]    Envoie une requête PUT /api/user avec une nouvelle biographie unique.
     ${nouvelle_bio}=    Générer Une Valeur Unique    Biographie QA qa_1710_
-    VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_BIO}    scope=SUITE
+    VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_BIO}    scope=TEST
     Envoyer La Mise À Jour Du Champ    bio    ${nouvelle_bio}
 
 Je Mets À Jour L'image Via L'API
     [Documentation]    Envoie une requête PUT /api/user avec une URL d'image tirée de la spec.
-    VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_IMAGE}    scope=SUITE
+    VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_IMAGE}    scope=TEST
     Envoyer La Mise À Jour Du Champ    image    https://i.stack.imgur.com/xHWG8.jpg
 
 Je Mets À Jour Le Mot De Passe Via L'API
@@ -133,9 +133,9 @@ Envoyer La Mise À Jour Du Champ
     ...    json=${corps_requete}
     ...    headers=${headers_auth}
     ...    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
-    VAR    ${CHAMP_MIS_A_JOUR}=    ${champ}    scope=SUITE
-    VAR    ${NOUVELLE_VALEUR}=    ${nouvelle_valeur}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
+    VAR    ${CHAMP_MIS_A_JOUR}=    ${champ}    scope=TEST
+    VAR    ${NOUVELLE_VALEUR}=    ${nouvelle_valeur}    scope=TEST
 
 La Réponse Est Conforme À La Spec Pour Un Utilisateur Modifié
     [Documentation]    Vérifie le statut 200, le Content-Type et le schéma utilisateur de la spec.

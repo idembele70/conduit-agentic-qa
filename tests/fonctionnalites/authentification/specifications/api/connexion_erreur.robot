@@ -1,14 +1,13 @@
 Language: French
 *** Paramètres ***
-Documentation             Cas de test d'erreur du endpoint de connexion (POST /api/users/login).
+Documentation            Cas de test d'erreur du endpoint de connexion (POST /api/users/login).
 
-Ressource                 ../../../../communs/mots_cles/api_commun.resource
-Ressource                 ../../mots_cles/connexion_mots_cles.resource
+Ressource                ../../../../communs/mots_cles/api_commun.resource
+Ressource                ../../mots_cles/connexion_mots_cles.resource
 
-Mise En Place De Suite    Préparer Le Compte De Connexion
-Démontage De Suite        Nettoyer La Session API
+Mise En Place De Test    Préparer Le Compte De Connexion
 
-Étiquette De Test         api    exigence-connexion-erreur
+Étiquette De Test        api    exigence-connexion-erreur
 
 
 *** Cas De Test ***
@@ -60,7 +59,7 @@ Je Tente De Me Connecter Avec
     VAR    &{identifiants}=    email=${adresse_e_mail}    password=${mot_de_passe}
     VAR    &{corps_connexion}=    user=${identifiants}
     ${réponse}=    POST On Session    api    /users/login    json=${corps_connexion}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
 
 Je Tente De Me Connecter Avec Un Champ E-Mail Vide
     [Documentation]    Tente une connexion avec un e-mail vide et le mot de passe du compte enregistré.

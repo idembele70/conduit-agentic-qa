@@ -1,19 +1,18 @@
 Language: French
 
 *** Paramètres ***
-Documentation             Cas de test nominal E2E de connexion via l'interface de connexion.
+Documentation            Cas de test nominal E2E de connexion via l'interface de connexion.
 
-Ressource                 ../../../../communs/mots_cles/e2e_commun.resource
-Ressource                 ../../../../communs/composants/en_tete.resource
-Ressource                 ../../../../communs/pages/accueil_page.resource
-Ressource                 ../../pages/connexion.resource
-Ressource                 ../../mots_cles/connexion_mots_cles.resource
+Ressource                ../../../../communs/mots_cles/e2e_api_commun.resource
+Ressource                ../../../../communs/composants/en_tete.resource
+Ressource                ../../../../communs/pages/accueil_page.resource
+Ressource                ../../pages/connexion.resource
+Ressource                ../../mots_cles/connexion_mots_cles.resource
 
-Mise En Place De Suite    Préparer Le Compte De Connexion
-Démontage De Suite        Nettoyer La Session API
-Démontage De Test         Fermer Le Navigateur
+Mise En Place De Test    Préparer Le Compte De Connexion
+Démontage De Test        Nettoyer La Session Navigateur Et API
 
-Étiquette De Test         e2e    happy    exigence-connexion
+Étiquette De Test        e2e    happy    exigence-connexion
 
 
 *** Cas De Test ***

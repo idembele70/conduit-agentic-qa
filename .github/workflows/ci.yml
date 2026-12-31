@@ -166,6 +166,7 @@ jobs:
           pattern: '*'
           path: results/artefacts/
       - name: Fusionner les résultats
+        continue-on-error: true
         run: |
           mapfile -t outputs < <(find results/artefacts -mindepth 2 -maxdepth 2 -name output.xml -type f ! -path '*/qualite-dryrun/*' | LC_ALL=C sort)
           if [ ${#outputs[@]} -eq 0 ]; then

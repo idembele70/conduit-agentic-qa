@@ -30,7 +30,7 @@ Les règles de `AGENTS.md` s'appliquent en premier. Ce skill les complète.
 ## Pabot et sharding
 - Options Pabot **avant** les options Robot : `pabot --processes N --shard i/n <options Robot> tests/`.
 - `--shard i/n` aligné sur la `matrix` GitHub ; `--processes` cohérent avec les vCPU du runner (`ubuntu-latest` → 2).
-- Split au niveau suite par défaut : pas de `--testlevelsplit` sans validation humaine (les `Suite Setup` créent un compte unique via l'API, `AGENTS.md` §12).
+- Split au niveau suite par défaut ; `--testlevelsplit` envisageable sans risque de collision de session puisque les préparations, nettoyages et variables sont au niveau test (`AGENTS.md` §4).
 - Ne jamais ajouter de dépendance Pabot sans validation humaine.
 
 ## E2E

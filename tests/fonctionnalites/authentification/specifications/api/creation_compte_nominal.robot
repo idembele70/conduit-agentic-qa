@@ -38,7 +38,7 @@ Je Crée Le Compte Via L'API
     VAR    &{corps_requete}=    user=${UTILISATEUR_TEST}
     Create Session    api    ${API_URL}
     ${réponse}=    POST On Session    api    /users    json=${corps_requete}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
 
 La Réponse Contient Le Nom D'utilisateur Et L'adresse E-mail Envoyé
     [Documentation]    Vérifie que le nom d'utilisateur et l'adresse e-mail retournés correspondent à ceux envoyés.
@@ -48,7 +48,7 @@ La Réponse Contient Le Nom D'utilisateur Et L'adresse E-mail Envoyé
 Le Compte Est Vérifiable Via L'endpoint Utilisateur Courant
     [Documentation]    Vérifie l'effet de bord persistant : le compte créé est accessible via GET /user avec le token.
     ${token}=    Get Value From Json    ${RÉPONSE_API.json()}    $.user.token
-    VAR    ${TOKEN_UTILISATEUR}=    ${token}[0]    scope=SUITE
+    VAR    ${TOKEN_UTILISATEUR}=    ${token}[0]    scope=TEST
     VAR    &{headers_auth}=    Authorization=Token ${TOKEN_UTILISATEUR}
     ${réponse_get}=    GET On Session    api    /user    headers=${headers_auth}    expected_status=any
     ${statut_get}=    Convert To String    ${réponse_get.status_code}

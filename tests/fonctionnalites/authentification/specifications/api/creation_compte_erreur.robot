@@ -49,7 +49,7 @@ Une Inscription Avec Une Adresse E-Mail Déjà Utilisée Est Refusée
 Préparer Le Compte De Référence
     [Documentation]    Crée un compte unique via POST /api/users et conserve ses identifiants pour le test.
     &{compte}=    Générer Un Utilisateur Unique
-    VAR    ${COMPTE_RÉFÉRENCE}=    &{compte}    scope=SUITE
+    VAR    ${COMPTE_RÉFÉRENCE}=    &{compte}    scope=TEST
     Create Session    api    ${API_URL}
     VAR    &{corps_inscription}=    user=${COMPTE_RÉFÉRENCE}
     ${réponse}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
@@ -93,8 +93,8 @@ Envoyer L'Inscription Avec Le Champ En Doublon
     END
     VAR    &{corps_requete}=    user=${corps_utilisateur}
     ${réponse}=    POST On Session    api    /users    json=${corps_requete}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
-    VAR    ${CHAMP_EN_DOUBLON}=    ${champ}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
+    VAR    ${CHAMP_EN_DOUBLON}=    ${champ}    scope=TEST
 
 La Réponse A Le Statut 409
     [Documentation]    Vérifie que le code de statut HTTP est 409 Conflict.

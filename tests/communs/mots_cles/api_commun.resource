@@ -64,7 +64,7 @@ Nettoyer La Session API
 
 Enregistrer Un Compte Et Récupérer Son Jeton
     [Documentation]    Enregistre un compte de test unique via POST /api/users, conserve ses
-    ...    identifiants au niveau suite et retourne son jeton d'authentification.
+    ...    identifiants au niveau test et retourne son jeton d'authentification.
     &{compte}=    Générer Un Utilisateur De Test
     Create Session    api    ${API_URL}
     VAR    &{corps_inscription}=    user=${compte}
@@ -72,7 +72,7 @@ Enregistrer Un Compte Et Récupérer Son Jeton
     Should Be Equal As Integers    ${réponse.status_code}    201
     ${jeton}=    Get Value From Json    ${réponse.json()}    $.user.token
     Should Not Be Empty    ${jeton}[0]
-    VAR    ${UTILISATEUR_TEST}=    &{compte}    scope=SUITE
+    VAR    ${UTILISATEUR_TEST}=    &{compte}    scope=TEST
     RETURN    ${jeton}[0]
 
 Je Dispose D'un Compte Enregistré Et De Son Jeton
