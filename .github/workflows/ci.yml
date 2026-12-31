@@ -145,3 +145,60 @@ jobs:
           name: tests-e2e-shard-${{ matrix.shard }}
           path: results/e2e/shard-${{ matrix.shard }}/
           retention-days: 7
+
+  rapport-tests:
+    name: Rapport fusionné des tests
+    needs: [qualite, smoke-api, smoke-e2e, tests-api, tests-e2e]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Télécharger les artefacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*'
+          path: results/artefacts/
+      - name: Fusionner les résultats
+        run: |
+          mapfile -t outputs < <(find results/artefacts -mindepth 2 -maxdepth 2 -name output.xml -type f ! -path '*/qualite-dryrun/*' | LC_ALL=C sort)
+          if [ ${#outputs[@]} -eq 0 ]; then
+            echo "Aucun output.xml à fusionner."
+            exit 0
+          fi
+          rebot --merge --name "Tests RealWorld" --outputdir results/fusion --output output.json "${outputs[@]}"
+      - name: Résumé des échecs
+        if: always()
+        run: |
+          if [ ! -f results/fusion/output.json ]; then
+            echo "Aucun rapport fusionné à résumer."
+            exit 0
+          fi
+          {
+            echo "## Rapport fusionné des tests"
+            echo ""
+            jq -r '.statistics.total | "| Total | Pass | Fail | Skip |\n|---|---|---|---|\n| \(.pass + .fail + .skip) | \(.pass) | \(.fail) | \(.skip) |"' results/fusion/output.json
+            echo ""
+            echo "### Tests en échec"
+            echo ""
+            jq -r '
+              def nettoyer: gsub("\r"; " ") | gsub("\n"; " ");
+              def tests_avec_chemin($chemin):
+                (.tests[]? | select(.status == "FAIL") | "- **\($chemin) / \(.name)** : \((.message // "") | nettoyer)"),
+                (.suites[]? | tests_avec_chemin($chemin + " / " + .name));
+              .suite | tests_avec_chemin(.name)
+            ' results/fusion/output.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publier le rapport fusionné
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-fusionne
+          path: results/fusion/
+          retention-days: 7
