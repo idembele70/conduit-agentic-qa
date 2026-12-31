@@ -6,7 +6,6 @@ Documentation            Cas de test négatifs du endpoint de création de compt
 ...                      Attendu selon la spec : 409 Conflict avec « has already been taken ».
 
 Ressource                ../../../../communs/mots_cles/api_commun.resource
-Ressource                ../../donnees/utilisateur.resource
 
 Mise En Place De Test    Préparer Le Compte De Référence
 

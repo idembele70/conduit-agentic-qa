@@ -31,10 +31,6 @@ Un Utilisateur Enregistré Peut Se Connecter Depuis La Page De Connexion
 
 
 *** Mots-Clés ***
-J'Ouvre La Page De Connexion
-    [Documentation]    Ouvre la page de connexion de l'application.
-    Ouvrir La Page De Connexion
-
 Je Remplis Le Formulaire De Connexion Avec Cet Utilisateur
     [Documentation]    Saisit les identifiants de l'utilisateur dans le formulaire de connexion.
     Remplir Le Formulaire De Connexion    ${UTILISATEUR_TEST}

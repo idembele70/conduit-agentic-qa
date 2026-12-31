@@ -31,3 +31,7 @@ Remplir Le Formulaire De Connexion
 Soumettre Le Formulaire De Connexion
     [Documentation]    Valide le formulaire de connexion via le bouton « Sign in ».
     Click    ${BOUTON_CONNEXION}
+
+J'Ouvre La Page De Connexion
+    [Documentation]    Ouvre la page de connexion de l'application.
+    Ouvrir La Page De Connexion

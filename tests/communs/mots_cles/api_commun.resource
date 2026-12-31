@@ -4,11 +4,12 @@ Language: French
 Documentation    Mots-clés partagés des suites API (assertions sur la réponse HTTP).
 
 Ressource        ../../config/api_config.resource
+Ressource        ../../fonctionnalites/authentification/donnees/utilisateur.resource
 
 
 *** Variables ***
 ${RÉPONSE_API}                  ${None}
-${UTILISATEUR_TEST}             ${None}
+${JETON_UTILISATEUR}            ${None}
 ${CHEMIN_SCHEMA_UTILISATEUR}    ${CURDIR}/../../fonctionnalites/authentification/schemas/utilisateur.json
 ${CHEMIN_SCHEMA_ERREUR}         ${CURDIR}/../../fonctionnalites/authentification/schemas/erreur.json
 
@@ -56,3 +57,25 @@ La Réponse Contient Une Image Nulle
     [Documentation]    Vérifie que le champ image est nul dans la réponse.
     ${image}=    Get Value From Json    ${RÉPONSE_API.json()}    $.user.image
     Should Be Equal As Strings    ${image}[0]    ${None}
+
+Nettoyer La Session API
+    [Documentation]    Ferme la session HTTP pour éviter les fuites de ressources.
+    Delete All Sessions
+
+Enregistrer Un Compte Et Récupérer Son Jeton
+    [Documentation]    Enregistre un compte de test unique via POST /api/users, conserve ses
+    ...    identifiants au niveau suite et retourne son jeton d'authentification.
+    &{compte}=    Générer Un Utilisateur De Test
+    Create Session    api    ${API_URL}
+    VAR    &{corps_inscription}=    user=${compte}
+    ${réponse}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
+    Should Be Equal As Integers    ${réponse.status_code}    201
+    ${jeton}=    Get Value From Json    ${réponse.json()}    $.user.token
+    Should Not Be Empty    ${jeton}[0]
+    VAR    ${UTILISATEUR_TEST}=    &{compte}    scope=SUITE
+    RETURN    ${jeton}[0]
+
+Je Dispose D'un Compte Enregistré Et De Son Jeton
+    [Documentation]    Vérifie que le compte et le jeton préparés en mise en place sont disponibles.
+    Should Not Be Empty    ${JETON_UTILISATEUR}
+    Should Not Be Equal    ${UTILISATEUR_TEST}[email]    ${EMPTY}

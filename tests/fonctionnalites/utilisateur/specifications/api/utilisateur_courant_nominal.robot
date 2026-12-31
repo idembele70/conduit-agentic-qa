@@ -4,15 +4,10 @@ Language: French
 Documentation             Cas de test nominal du endpoint de récupération de l'utilisateur courant (GET /api/user).
 
 Ressource                 ../../../../communs/mots_cles/api_commun.resource
-Ressource                 ../../../authentification/donnees/utilisateur.resource
 
 Mise En Place De Suite    Préparer Le Compte Et Le Jeton De Test
 
 Étiquette De Test         happy    exigence-utilisateur-courant
-
-
-*** Variables ***
-${JETON_UTILISATEUR}    ${None}
 
 
 *** Cas De Test ***
@@ -35,21 +30,8 @@ Un Utilisateur Authentifié Peut Récupérer Ses Informations
 *** Mots-Clés ***
 Préparer Le Compte Et Le Jeton De Test
     [Documentation]    Enregistre un compte de test unique via l'API et conserve son jeton pour la suite.
-    &{utilisateur}=    Générer Un Utilisateur De Test
-    Create Session    api    ${API_URL}
-    VAR    &{corps_inscription}=    user=${utilisateur}
-    ${réponse_inscription}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
-    ${statut_inscription}=    Convert To String    ${réponse_inscription.status_code}
-    Should Be Equal    ${statut_inscription}    201
-    ${jeton}=    Get Value From Json    ${réponse_inscription.json()}    $.user.token
-    Should Not Be Empty    ${jeton}[0]
-    VAR    ${UTILISATEUR_TEST}=    &{utilisateur}    scope=SUITE
-    VAR    ${JETON_UTILISATEUR}=    ${jeton}[0]    scope=SUITE
-
-Je Dispose D'un Compte Enregistré Et De Son Jeton
-    [Documentation]    Vérifie que le compte et le jeton préparés lors du Suite Setup sont disponibles.
-    Should Not Be Empty    ${JETON_UTILISATEUR}
-    Should Not Be Equal    ${UTILISATEUR_TEST}[email]    ${EMPTY}
+    ${jeton}=    Enregistrer Un Compte Et Récupérer Son Jeton
+    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=SUITE
 
 Je Récupère L'utilisateur Courant Via L'API
     [Documentation]    Envoie une requête GET /api/user avec l'en-tête Authorization: Token.
