@@ -8,7 +8,7 @@ Ressource                 ../../mots_cles/connexion_mots_cles.resource
 Mise En Place De Suite    Préparer Le Compte De Connexion
 Démontage De Suite        Nettoyer La Session API
 
-Étiquette De Test         api    smoke    exigence-connexion-erreur
+Étiquette De Test         api    exigence-connexion-erreur
 
 
 *** Cas De Test ***

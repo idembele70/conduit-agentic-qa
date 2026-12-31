@@ -1,0 +1,147 @@
+name: CI Tests RealWorld
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  qualite:
+    name: Qualité et dryrun
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Vérifier le formatage
+        run: robocop format --check tests/
+      - name: Vérifier le lint
+        run: robocop check tests/
+      - name: Analyser le code
+        run: robotcode analyze code
+      - name: Vérifier la résolution des tests
+        run: robot --dryrun --outputdir results/dryrun tests/
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualite-dryrun
+          path: results/dryrun/
+          retention-days: 7
+
+  smoke-api:
+    name: Smoke API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Exécuter les smoke API
+        run: robot --include apiANDsmoke --exclude regression-detectee --outputdir results/smoke/api tests/
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-api
+          path: results/smoke/api/
+          retention-days: 7
+
+  smoke-e2e:
+    name: Smoke E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Installer Chromium
+        run: rfbrowser init chromium
+      - name: Exécuter les smoke E2E
+        run: robot --include e2eANDsmoke --exclude regression-detectee --outputdir results/smoke/e2e tests/
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-e2e
+          path: results/smoke/e2e/
+          retention-days: 7
+
+  tests-api:
+    name: Suite API (shard ${{ matrix.shard }}/4)
+    needs: smoke-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Exécuter le shard API
+        run: pabot --processes 2 --shard ${{ matrix.shard }}/4 --include api --exclude regression-detectee --outputdir results/api/shard-${{ matrix.shard }} tests/
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-api-shard-${{ matrix.shard }}
+          path: results/api/shard-${{ matrix.shard }}/
+          retention-days: 7
+
+  tests-e2e:
+    name: Suite E2E (shard ${{ matrix.shard }}/4)
+    needs: smoke-e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Installer Chromium
+        run: rfbrowser init chromium
+      - name: Exécuter le shard E2E
+        run: pabot --processes 2 --shard ${{ matrix.shard }}/4 --include e2e --exclude regression-detectee --outputdir results/e2e/shard-${{ matrix.shard }} tests/
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-e2e-shard-${{ matrix.shard }}
+          path: results/e2e/shard-${{ matrix.shard }}/
+          retention-days: 7
