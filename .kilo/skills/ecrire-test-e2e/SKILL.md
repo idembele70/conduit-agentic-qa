@@ -14,6 +14,10 @@ Les règles de `AGENTS.md` s'appliquent en premier. Ce skill les complète.
 - Capture d'écran en cas d'échec : comportement par défaut de Browser (`run_on_failure`), ne pas le désactiver.
 - Mock ou interception réseau (mots-clés Browser étiquetés `Route`) : interdit pour l'instant.
 
+## Navigation
+- Lorsque l'application est déjà ouverte, naviguer en cliquant sur les liens et boutons de l'application (`Click`) plutôt qu'avec `Go To`.
+- `Go To` est autorisé pour ouvrir l'application lorsqu'elle n'est pas encore ouverte, ainsi que pour forcer un rechargement complet lorsque la vérification exige une lecture fraîche du serveur (persistance après mise à jour).
+
 ## Authentification
 - Setup : connexion par l'UI une seule fois, puis `Save Storage State` avec un `path` dans `.auth/`.
 - Les tests : `New Context    storageState=<fichier .auth/>`.
