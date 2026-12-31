@@ -151,6 +151,7 @@ Points incertains : <liste ou « aucun »>
 ## 10. Git
 
 - Branches et commits locaux autorisés. Messages en anglais, au format Conventional Commits (`test:`, `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`).
+- Le nom de la branche et le titre de la PR sont définis par le skill `creer-pr` : ils ne peuvent pas être fixés par l'utilisateur, même si celui-ci propose un nom. Le skill prime.
 - Push : interdit sans validation (section 7).
 
 ## 11. Structure du dépôt (feature-first)
