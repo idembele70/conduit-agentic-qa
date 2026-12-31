@@ -5,7 +5,6 @@ Documentation            Cas de test nominaux du endpoint de mise à jour de l'u
 ...                      un cas de test par champ accepté par la spec (email, username, bio, image, password).
 
 Ressource                ../../../../communs/mots_cles/api_commun.resource
-Ressource                ../../../authentification/donnees/utilisateur.resource
 
 Mise En Place De Test    Préparer Un Compte Et Son Jeton
 
@@ -13,7 +12,6 @@ Mise En Place De Test    Préparer Un Compte Et Son Jeton
 
 
 *** Variables ***
-${JETON_UTILISATEUR}                    ${None}
 ${CHAMP_MIS_A_JOUR}                     ${None}
 ${NOUVELLE_VALEUR}                      ${None}
 ${CHEMIN_SCHEMA_BIO}                    ${CURDIR}/../../schemas/utilisateur_bio_schema.json
@@ -94,20 +92,8 @@ Un Utilisateur Authentifié Peut Mettre À Jour Son Mot De Passe
 Préparer Un Compte Et Son Jeton
     [Documentation]    Enregistre un compte de test unique via l'API et conserve son jeton pour le test.
     VAR    ${CHEMIN_SCHEMA_UTILISATEUR_MODIFIE}=    ${CHEMIN_SCHEMA_UTILISATEUR}    scope=SUITE
-    &{compte}=    Générer Un Utilisateur De Test
-    Create Session    api    ${API_URL}
-    VAR    &{corps_inscription}=    user=${compte}
-    ${réponse_inscription}=    POST On Session    api    /users    json=${corps_inscription}    expected_status=any
-    Should Be Equal As Integers    ${réponse_inscription.status_code}    201
-    ${jeton}=    Get Value From Json    ${réponse_inscription.json()}    $.user.token
-    Should Not Be Empty    ${jeton}[0]
-    VAR    ${UTILISATEUR_TEST}=    &{compte}    scope=SUITE
-    VAR    ${JETON_UTILISATEUR}=    ${jeton}[0]    scope=SUITE
-
-Je Dispose D'un Compte Enregistré Et De Son Jeton
-    [Documentation]    Vérifie que le compte et le jeton préparés en mise en place sont disponibles.
-    Should Not Be Empty    ${JETON_UTILISATEUR}
-    Should Not Be Equal    ${UTILISATEUR_TEST}[email]    ${EMPTY}
+    ${jeton}=    Enregistrer Un Compte Et Récupérer Son Jeton
+    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=SUITE
 
 Je Mets À Jour L'adresse E-Mail Via L'API
     [Documentation]    Envoie une requête PUT /api/user avec une nouvelle adresse e-mail unique.
