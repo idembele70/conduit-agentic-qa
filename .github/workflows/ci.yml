@@ -23,7 +23,7 @@ env:
 jobs:
   qualite:
     name: Qualité et dryrun
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
 
   smoke-api:
     name: Smoke API
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -75,7 +75,7 @@ jobs:
 
   smoke-e2e:
     name: Smoke E2E
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -102,7 +102,7 @@ jobs:
   tests-api:
     name: Suite API (shard ${{ matrix.shard }}/4)
     needs: smoke-api
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -131,7 +131,7 @@ jobs:
   tests-e2e:
     name: Suite E2E (shard ${{ matrix.shard }}/4)
     needs: smoke-e2e
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -163,7 +163,7 @@ jobs:
     name: Rapport fusionné des tests
     needs: [qualite, smoke-api, smoke-e2e, tests-api, tests-e2e]
     if: ${{ !cancelled() }}
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
