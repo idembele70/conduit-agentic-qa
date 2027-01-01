@@ -2,6 +2,7 @@
 results/
 .auth/
 .env
+!.env.example
 __pycache__/
 log.html
 output.xml
