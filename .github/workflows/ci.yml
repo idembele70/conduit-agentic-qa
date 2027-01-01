@@ -53,6 +53,7 @@ jobs:
     name: Smoke API
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    needs: qualite
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -77,6 +78,7 @@ jobs:
     name: Smoke E2E
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    needs: qualite
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
