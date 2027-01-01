@@ -18,7 +18,7 @@ defaults:
 env:
   COMPOSE_PROJECT_NAME: docker
   API_URL: http://localhost:3210/api
-  FRONT_URL: http://localhost:3211/angular-conduit
+  FRONT_URL: http://localhost:3211
 
 jobs:
   qualite:

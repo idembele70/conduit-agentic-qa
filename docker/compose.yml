@@ -1,33 +1,21 @@
 services:
-  db:
-    image: postgres:16
-    environment:
-      POSTGRES_USER: conduit
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requis}
-      POSTGRES_DB: conduit
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U conduit -d conduit"]
-      interval: 2s
-      timeout: 3s
-      retries: 20
-
   backend:
-    image: playmaker1710/angular-node-realworld-example-app-backend:93354e5
-    depends_on:
-      db:
-        condition: service_healthy
+    image: playmaker1710/realworld-backend:80a168e
     environment:
-      DATABASE_URL: postgresql://conduit:${DB_PASSWORD:?DB_PASSWORD requis}@db:5432/conduit?schema=public
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET requis}
-      NODE_ENV: development
-      PORT: "3000"
+      DATABASE_URL: file:/data/dev.db
+    volumes:
+      - realworld-data:/data
     ports:
       - "3210:3000"
       - "3000:3000"
 
   frontend:
-    image: playmaker1710/angular-node-realworld-example-app-frontend:93354e5
+    image: playmaker1710/realworld-frontend:a7a19c5
     depends_on:
       - backend
     ports:
       - "3211:80"
+
+volumes:
+  realworld-data:

@@ -5,10 +5,9 @@ export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-docker}"
 COMPOSE=(docker compose --env-file .env -f docker/compose.yml)
 
 if [ ! -f .env ]; then
-    db_password="$(openssl rand -hex 32)"
     jwt_secret="$(openssl rand -hex 32)"
     umask 077
-    printf 'DB_PASSWORD=%s\nJWT_SECRET=%s\n' "$db_password" "$jwt_secret" > .env
+    printf 'JWT_SECRET=%s\n' "$jwt_secret" > .env
 fi
 
 if [ -z "$("${COMPOSE[@]}" ps -q)" ]; then
