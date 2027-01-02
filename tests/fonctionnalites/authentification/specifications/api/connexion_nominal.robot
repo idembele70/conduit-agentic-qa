@@ -1,14 +1,14 @@
 Language: French
 
 *** Paramètres ***
-Documentation             Cas de test nominal du endpoint de connexion (POST /api/users/login).
+Documentation            Cas de test nominal du endpoint de connexion (POST /api/users/login).
 
-Ressource                 ../../../../communs/mots_cles/api_commun.resource
-Ressource                 ../../mots_cles/connexion_mots_cles.resource
+Ressource                ../../../../communs/mots_cles/api_commun.resource
+Ressource                ../../mots_cles/connexion_mots_cles.resource
 
-Mise En Place De Suite    Préparer Le Compte De Connexion
+Mise En Place De Test    Préparer Le Compte De Connexion
 
-Étiquette De Test         happy    exigence-connexion
+Étiquette De Test        happy    exigence-connexion
 
 
 *** Cas De Test ***
@@ -34,7 +34,7 @@ Je Me Connecte Avec Les Identifiants Du Compte
     VAR    &{identifiants}=    email=${UTILISATEUR_TEST}[email]    password=${UTILISATEUR_TEST}[password]
     VAR    &{corps_connexion}=    user=${identifiants}
     ${réponse}=    POST On Session    api    /users/login    json=${corps_connexion}    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
 
 La Réponse Permet De Récupérer L'Utilisateur Courant Avec Le Jeton De Connexion
     [Documentation]    Vérifie l'effet de bord : le jeton de connexion permet d'appeler GET /api/user sur le compte.

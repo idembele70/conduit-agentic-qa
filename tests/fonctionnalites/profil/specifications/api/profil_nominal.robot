@@ -1,15 +1,14 @@
 Language: French
 
 *** Paramètres ***
-Documentation             Cas de test nominal du endpoint de récupération d'un profil (GET /api/profiles/:username).
+Documentation            Cas de test nominal du endpoint de récupération d'un profil (GET /api/profiles/:username).
 
-Ressource                 ../../../../communs/mots_cles/api_commun.resource
-Ressource                 ../../mots_cles/profil_mots_cles.resource
+Ressource                ../../../../communs/mots_cles/api_commun.resource
+Ressource                ../../mots_cles/profil_mots_cles.resource
 
-Mise En Place De Suite    Préparer Le Compte Et Le Profil De Test
-Démontage De Suite        Nettoyer La Session API
+Mise En Place De Test    Préparer Le Compte Et Le Profil De Test
 
-Étiquette De Test         happy    exigence-get-profil
+Étiquette De Test        happy    exigence-get-profil
 
 
 *** Variables ***
@@ -39,7 +38,7 @@ Je Récupère Le Profil Via L'API
     ...    /profiles/${UTILISATEUR_TEST}[username]
     ...    headers=${headers_auth}
     ...    expected_status=any
-    VAR    ${RÉPONSE_API}=    ${réponse}    scope=SUITE
+    VAR    ${RÉPONSE_API}=    ${réponse}    scope=TEST
 
 La Réponse Respecte Le Schéma Profil De La Spec
     [Documentation]    Valide que la réponse JSON correspond au modèle Profile défini dans la spec.

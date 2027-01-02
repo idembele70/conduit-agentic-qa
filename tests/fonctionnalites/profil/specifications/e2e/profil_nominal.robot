@@ -1,19 +1,18 @@
 Language: French
 
 *** Paramètres ***
-Documentation             Cas de test nominal E2E de consultation du profil (/profile/:username).
+Documentation            Cas de test nominal E2E de consultation du profil (/profile/:username).
 
-Ressource                 ../../../../communs/mots_cles/e2e_commun.resource
-Ressource                 ../../../../communs/composants/en_tete.resource
-Ressource                 ../../../authentification/pages/connexion.resource
-Ressource                 ../../mots_cles/profil_mots_cles.resource
-Ressource                 ../../pages/profil_page.resource
+Ressource                ../../../../communs/mots_cles/e2e_api_commun.resource
+Ressource                ../../../../communs/composants/en_tete.resource
+Ressource                ../../../authentification/pages/connexion.resource
+Ressource                ../../mots_cles/profil_mots_cles.resource
+Ressource                ../../pages/profil_page.resource
 
-Mise En Place De Suite    Préparer Le Compte Et Le Profil De Test
-Démontage De Suite        Nettoyer La Session API
-Démontage De Test         Fermer Le Navigateur
+Mise En Place De Test    Préparer Le Compte Et Le Profil De Test
+Démontage De Test        Nettoyer La Session Navigateur Et API
 
-Étiquette De Test         happy    exigence-get-profil
+Étiquette De Test        happy    exigence-get-profil
 
 
 *** Cas De Test ***

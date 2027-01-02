@@ -13,11 +13,11 @@ ${IMAGE_PROFIL_TEST}    https://i.stack.imgur.com/xHWG8.jpg
 *** Mots-Clés ***
 Préparer Le Compte Et Le Profil De Test
     [Documentation]    Enregistre un compte de test unique via l'API, lui assigne une biographie
-    ...    et une image via PUT /api/user, puis conserve le compte et le jeton pour la suite.
+    ...    et une image via PUT /api/user, puis conserve le compte et le jeton pour le test.
     ${jeton}=    Enregistrer Un Compte Et Récupérer Son Jeton
     ${biographie}=    Générer Une Valeur Unique    Biographie QA qa_1710_
     Mettre À Jour Le Profil Du Compte    ${jeton}    ${biographie}
-    Enregistrer Le Compte De Test Pour La Suite    ${jeton}    ${biographie}
+    Enregistrer Le Compte De Test Pour Le Test    ${jeton}    ${biographie}
 
 Mettre À Jour Le Profil Du Compte
     [Documentation]    Assigne une biographie et une image au compte via PUT /api/user.
@@ -33,16 +33,16 @@ Mettre À Jour Le Profil Du Compte
     ...    expected_status=any
     Should Be Equal As Integers    ${réponse.status_code}    200
 
-Enregistrer Le Compte De Test Pour La Suite
-    [Documentation]    Conserve le compte enrichi et le jeton au niveau suite.
+Enregistrer Le Compte De Test Pour Le Test
+    [Documentation]    Conserve le compte enrichi et le jeton au niveau test.
     [Arguments]    ${jeton}    ${biographie}
     VAR    &{compte_profil}=    username=${UTILISATEUR_TEST}[username]
     ...    email=${UTILISATEUR_TEST}[email]
     ...    password=${UTILISATEUR_TEST}[password]
     ...    bio=${biographie}
     ...    image=${IMAGE_PROFIL_TEST}
-    VAR    ${UTILISATEUR_TEST}=    &{compte_profil}    scope=SUITE
-    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=SUITE
+    VAR    ${UTILISATEUR_TEST}=    &{compte_profil}    scope=TEST
+    VAR    ${JETON_UTILISATEUR}=    ${jeton}    scope=TEST
 
 Je Dispose D'un Compte Enregistré Avec Un Profil Complet
     [Documentation]    Vérifie que le compte de test avec biographie et image est disponible.

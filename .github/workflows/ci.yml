@@ -1,0 +1,257 @@
+name: CI Tests RealWorld
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  COMPOSE_PROJECT_NAME: docker
+  API_URL: http://localhost:3210/api
+  FRONT_URL: http://localhost:3211
+
+jobs:
+  qualite:
+    name: Qualité et dryrun
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Vérifier le formatage
+        run: robocop format --check tests/
+      - name: Vérifier le lint
+        run: robocop check tests/
+      - name: Analyser le code
+        run: robotcode analyze code
+      - name: Vérifier la résolution des tests
+        run: robot --dryrun --outputdir results/dryrun tests/
+      - name: Assainir les résultats
+        if: always()
+        run: bash docker/sanitiser_resultats.sh results/dryrun
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualite-dryrun
+          path: results/dryrun/
+          retention-days: 7
+
+  smoke-api:
+    name: Smoke API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: qualite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Générer le .env local
+        run: sh .kilo/setup-script --env-seul
+      - name: Démarrer l'environnement local
+        run: bash docker/local_env.sh
+      - name: Exécuter les smoke API
+        run: robot --include apiANDsmoke --exclude regression-detectee -v API_URL:${API_URL} -v FRONT_URL:${FRONT_URL} --outputdir results/smoke/api tests/
+      - name: Assainir les résultats
+        if: always()
+        run: bash docker/sanitiser_resultats.sh results/smoke/api
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-api
+          path: results/smoke/api/
+          retention-days: 7
+
+  smoke-e2e:
+    name: Smoke E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: qualite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Mettre en cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Installer Chromium
+        run: rfbrowser init chromium
+      - name: Générer le .env local
+        run: sh .kilo/setup-script --env-seul
+      - name: Démarrer l'environnement local
+        run: bash docker/local_env.sh
+      - name: Exécuter les smoke E2E
+        run: robot --include e2eANDsmoke --exclude regression-detectee -v API_URL:${API_URL} -v FRONT_URL:${FRONT_URL} --outputdir results/smoke/e2e tests/
+      - name: Assainir les résultats
+        if: always()
+        run: bash docker/sanitiser_resultats.sh results/smoke/e2e
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-e2e
+          path: results/smoke/e2e/
+          retention-days: 7
+
+  tests-api:
+    name: Suite API (shard ${{ matrix.shard }}/4)
+    needs: smoke-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Générer le .env local
+        run: sh .kilo/setup-script --env-seul
+      - name: Démarrer l'environnement local
+        run: bash docker/local_env.sh
+      - name: Exécuter le shard API
+        run: pabot --testlevelsplit --processes 2 --shard ${{ matrix.shard }}/4 --include api --exclude smoke --exclude regression-detectee -v API_URL:${API_URL} -v FRONT_URL:${FRONT_URL} --outputdir results/api/shard-${{ matrix.shard }} tests/
+      - name: Assainir les résultats
+        if: always()
+        run: bash docker/sanitiser_resultats.sh results/api/shard-${{ matrix.shard }}
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-api-shard-${{ matrix.shard }}
+          path: results/api/shard-${{ matrix.shard }}/
+          retention-days: 7
+
+  tests-e2e:
+    name: Suite E2E (shard ${{ matrix.shard }}/4)
+    needs: smoke-e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Mettre en cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Installer Chromium
+        run: rfbrowser init chromium
+      - name: Générer le .env local
+        run: sh .kilo/setup-script --env-seul
+      - name: Démarrer l'environnement local
+        run: bash docker/local_env.sh
+      - name: Exécuter le shard E2E
+        run: pabot --testlevelsplit --processes 2 --shard ${{ matrix.shard }}/4 --include e2e --exclude smoke --exclude regression-detectee -v API_URL:${API_URL} -v FRONT_URL:${FRONT_URL} --outputdir results/e2e/shard-${{ matrix.shard }} tests/
+      - name: Assainir les résultats
+        if: always()
+        run: bash docker/sanitiser_resultats.sh results/e2e/shard-${{ matrix.shard }}
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-e2e-shard-${{ matrix.shard }}
+          path: results/e2e/shard-${{ matrix.shard }}/
+          retention-days: 7
+
+  rapport-tests:
+    name: Rapport fusionné des tests
+    needs: [qualite, smoke-api, smoke-e2e, tests-api, tests-e2e]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Installer Robot Framework
+        run: python -m pip install "robotframework>=7.0"
+      - name: Télécharger les artefacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*'
+          path: results/artefacts/
+      - name: Fusionner les résultats
+        continue-on-error: true
+        run: |
+          mapfile -t outputs < <(find results/artefacts -mindepth 2 -maxdepth 2 -name output.xml -type f ! -path '*/qualite-dryrun/*' | LC_ALL=C sort)
+          if [ ${#outputs[@]} -eq 0 ]; then
+            echo "Aucun output.xml à fusionner."
+            exit 0
+          fi
+          rebot --merge --name "Tests RealWorld" --outputdir results/fusion --output output.json "${outputs[@]}"
+      - name: Résumé des échecs
+        if: always()
+        run: |
+          if [ ! -f results/fusion/output.json ]; then
+            echo "Aucun rapport fusionné à résumer."
+            exit 0
+          fi
+          {
+            echo "## Rapport fusionné des tests"
+            echo ""
+            jq -r '.statistics.total | "| Total | Pass | Fail | Skip |\n|---|---|---|---|\n| \(.pass + .fail + .skip) | \(.pass) | \(.fail) | \(.skip) |"' results/fusion/output.json
+            echo ""
+            echo "### Tests en échec"
+            echo ""
+            jq -r '
+              def nettoyer: gsub("\r"; " ") | gsub("\n"; " ");
+              def tests_avec_chemin($chemin):
+                (.tests[]? | select(.status == "FAIL") | "- **\($chemin) / \(.name)** : \((.message // "") | nettoyer)"),
+                (.suites[]? | tests_avec_chemin($chemin + " / " + .name));
+              .suite | tests_avec_chemin(.name)
+            ' results/fusion/output.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publier le rapport fusionné
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-fusionne
+          path: results/fusion/
+          retention-days: 7

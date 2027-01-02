@@ -16,7 +16,7 @@ Je Prépare Un Compte De Test Pour La Mise À Jour
     ...    distinctes pour chaque champ.
     Préparer Le Compte De Connexion
     &{nouvelles_valeurs}=    Générer Les Nouvelles Valeurs Du Profil    ${UTILISATEUR_TEST}[username]
-    VAR    ${NOUVELLES_VALEURS}=    &{nouvelles_valeurs}    scope=SUITE
+    VAR    ${NOUVELLES_VALEURS}=    &{nouvelles_valeurs}    scope=TEST
 
 Générer Les Nouvelles Valeurs Du Profil
     [Documentation]    Génère une valeur distincte pour chacun des cinq champs modifiables du profil.

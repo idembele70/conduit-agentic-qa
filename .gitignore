@@ -2,8 +2,10 @@
 results/
 .auth/
 .env
+!.env.example
 __pycache__/
 log.html
 output.xml
 report.html
 .robotmcp_artifacts/
+.kilo/plans/

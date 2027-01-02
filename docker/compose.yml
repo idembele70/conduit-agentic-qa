@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: playmaker1710/realworld-backend:80a168e
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET requis}
+      DATABASE_URL: file:/data/dev.db
+    volumes:
+      - realworld-data:/data
+    ports:
+      - "3210:3000"
+      - "3000:3000"
+
+  frontend:
+    image: playmaker1710/realworld-frontend:a7a19c5
+    depends_on:
+      - backend
+    ports:
+      - "3211:80"
+
+volumes:
+  realworld-data:

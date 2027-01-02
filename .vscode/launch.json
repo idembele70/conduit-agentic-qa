@@ -39,6 +39,21 @@
                 "NAVIGATEUR_HEADLESS": "True",
                 "PRESENTER_MODE": "False"
             }
+        },
+        {
+            "name": "Local : stack Docker (headless)",
+            "type": "robotcode",
+            "request": "launch",
+            "purpose": "test-profile",
+            "target": ".",
+            "cwd": "${workspaceFolder}",
+            "outputDir": "results",
+            "variables": {
+                "API_URL": "http://localhost:3210/api",
+                "FRONT_URL": "http://localhost:3211",
+                "NAVIGATEUR_HEADLESS": "True",
+                "PRESENTER_MODE": "False"
+            }
         }
     ]
 }
