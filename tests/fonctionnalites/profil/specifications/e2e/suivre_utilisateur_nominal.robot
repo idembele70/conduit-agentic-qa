@@ -24,6 +24,7 @@ Un Utilisateur Connecté Peut S'Abonner À Un Autre Compte
     Et Que J'Ouvre La Page De Connexion
     Lorsque Je Me Connecte Avec Le Compte Qui S'Abonne
     Et Que J'Ouvre La Page Du Compte À Suivre
+    Et Le Bouton S'Abonner Est Visible
     Et Que Je Clique Sur Le Bouton S'Abonner
     Alors Le Bouton Désabonné Est Visible
     Et Je Recharge La Page Du Compte À Suivre

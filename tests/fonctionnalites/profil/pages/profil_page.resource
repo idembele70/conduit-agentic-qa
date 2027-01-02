@@ -46,12 +46,12 @@ J'Ouvre La Page Du Compte À Suivre
 
 Le Bouton S'Abonner Est Visible
     [Documentation]    Vérifie que le bouton Follow du compte cible est visible.
-    VAR    ${bouton_suivre}    role=button[name*="Follow ${COMPTE_SUIVI}[username]"i]
+    VAR    ${bouton_suivre}    role=button[name^="Follow ${COMPTE_SUIVI}[username]"i]
     Wait For Elements State    ${bouton_suivre}    visible
 
 Je Clique Sur Le Bouton S'Abonner
     [Documentation]    Clique sur le bouton Follow du compte cible.
-    VAR    ${bouton_suivre}    role=button[name*="Follow ${COMPTE_SUIVI}[username]"i]
+    VAR    ${bouton_suivre}    role=button[name^="Follow ${COMPTE_SUIVI}[username]"i]
     Click    ${bouton_suivre}
 
 Le Bouton Désabonné Est Visible

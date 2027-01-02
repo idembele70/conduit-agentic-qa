@@ -16,9 +16,8 @@ ${CHEMIN_SCHEMA_PROFIL}       ${CURDIR}/../schemas/profil_schema.json
 
 *** Mots-Clés ***
 Ouvrir La Session API
-    [Documentation]    Ouvre une session HTTP dédiée aux tests d'abonnement de façon idempotente.
+    [Documentation]    Réinitialise les sessions HTTP avant les tests d'abonnement de façon idempotente.
     Delete All Sessions
-    Create Session    api    ${API_URL}
 
 Préparer Le Compte Et Le Profil De Test
     [Documentation]    Enregistre un compte de test unique via l'API, lui assigne une biographie
