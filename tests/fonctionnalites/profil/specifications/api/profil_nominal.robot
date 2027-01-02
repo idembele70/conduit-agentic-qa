@@ -11,10 +11,6 @@ Mise En Place De Test    Préparer Le Compte Et Le Profil De Test
 Étiquette De Test        happy    exigence-get-profil
 
 
-*** Variables ***
-${CHEMIN_SCHEMA_PROFIL}    ${CURDIR}/../../schemas/profil_schema.json
-
-
 *** Cas De Test ***
 Un Utilisateur Authentifié Peut Récupérer Le Profil D'un Compte
     [Documentation]    Un appel GET /api/profiles/:username avec un jeton valide renvoie 200
